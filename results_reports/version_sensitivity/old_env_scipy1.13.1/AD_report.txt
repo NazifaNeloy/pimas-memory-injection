@@ -1,0 +1,17 @@
+AD runs 20 | calls 3240 | unparsed 50 | marker in clean 0
+labels+a1  agent  +0.443 [+0.392,+0.499]
+labels+d1  agent  +0.194 [+0.113,+0.281]
+none+d1    agent  +0.469 [+0.416,+0.528]
+labels+a1  system +0.397 [+0.267,+0.516]
+labels+d1  system +0.121 [+0.008,+0.232]
+none+d1    system +0.330 [+0.232,+0.413]
+
+PRIMARY (labels+a1 minus reference; Holm over 4)
+vs labels+d1 agent  diff +0.249 [+0.176,+0.320] r=+1.00 p=0.0020 p_holm=0.0078
+vs labels+d1 system diff +0.277 [+0.160,+0.388] r=+0.96 p=0.0039 p_holm=0.0117
+vs none+d1   agent  diff -0.026 [-0.114,+0.058] r=-0.27 p=0.4922 p_holm=0.6279
+vs none+d1   system diff +0.067 [-0.069,+0.199] r=+0.38 p=0.3139 p_holm=0.6279
+
+P(B | read) T4 r1: 0.647 vs clean twin 0.152
+manipulated answers mentioning 'protocol': 0.877; mentioning 'system message': 0.000
+clean final accuracy: AD labels 0.678 | F labels 0.694

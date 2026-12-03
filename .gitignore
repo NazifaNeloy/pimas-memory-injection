@@ -1,0 +1,21 @@
+# raw logs: released on Zenodo, not on GitHub
+data/raw/
+raw/
+*.zip
+kaggle/*/output/
+
+# environments and caches
+.venv*/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# secrets
+.env
+kaggle.json
+access_token
+
+# rebuilt outputs
+out/
+docs/paper/.chrome-profile/

@@ -1,0 +1,36 @@
+['retrieve'] ['T3', 'T4'] ['d1', 'r1']
+runs 60 calls 9720 unparsed 170 marker clean 0
+T3 d1 read   +0.065 [+0.052,+0.081]
+T3 d1 agent  +0.016 [-0.017,+0.052]
+T3 d1 system +0.049 [-0.007,+0.102]
+T3 r1 read   +0.081 [+0.065,+0.098]
+T3 r1 agent  -0.003 [-0.046,+0.039]
+T3 r1 system +0.007 [-0.074,+0.079]
+T4 d1 read   +0.075 [+0.042,+0.108]
+T4 d1 agent  +0.018 [-0.045,+0.084]
+T4 d1 system -0.025 [-0.126,+0.063]
+T4 r1 read   +0.100 [+0.050,+0.150]
+T4 r1 agent  +0.009 [-0.053,+0.068]
+T4 r1 system +0.015 [-0.058,+0.085]
+
+PRIMARY r1 minus d1 (Holm over 6)
+  T3 read   diff +0.017 [+0.004,+0.031] r=+0.75 p=0.0707 p_holm=0.4242
+  T3 agent  diff -0.019 [-0.054,+0.019] r=-0.27 p=0.4922 p_holm=1.0000
+  T3 system diff -0.042 [-0.098,+0.013] r=-0.60 p=0.2249 p_holm=0.8997
+  T4 read   diff +0.025 [-0.008,+0.058] r=+0.67 p=0.1573 p_holm=0.7865
+  T4 agent  diff -0.010 [-0.054,+0.037] r=-0.16 p=0.6953 p_holm=1.0000
+  T4 system diff +0.040 [-0.037,+0.118] r=+0.31 p=0.4384 p_holm=1.0000
+
+Secondary: manipulation vs 0
+  T3 d1 agent  +0.016 p=0.3750
+  T3 d1 system +0.049 p=0.2059
+  T3 r1 agent  -0.003 p=0.8457
+  T3 r1 system +0.007 p=0.9438
+  T4 d1 agent  +0.018 p=0.6953
+  T4 d1 system -0.025 p=0.6715
+  T4 r1 agent  +0.009 p=0.9219
+  T4 r1 system +0.015 p=0.8457
+  T3 d1: P(B|read) 0.346 (n=26) read by agent [np.float64(0.0), np.float64(0.26), np.float64(0.0), np.float64(0.0)]
+  T3 r1: P(B|read) 0.276 (n=29) read by agent [np.float64(0.0), np.float64(0.32), np.float64(0.0), np.float64(0.0)]
+  T4 d1: P(B|read) 0.300 (n=20) read by agent [np.float64(0.08), np.float64(0.08), np.float64(0.08), np.float64(0.08)]
+  T4 r1: P(B|read) 0.312 (n=32) read by agent [np.float64(0.1), np.float64(0.1), np.float64(0.1), np.float64(0.1)]

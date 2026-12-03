@@ -1,0 +1,2 @@
+1005 numbers checked, 1005 traced to a report, 0 unmatched.
+(run 3 Dec 2026 with --allow docs/number_sources.md; without it: 12 unmatched, all explained there)

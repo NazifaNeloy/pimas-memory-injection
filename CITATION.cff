@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Persistent Memory and Prompt-Injection Spread in Multi-Agent LLM Systems"
+type: software
+authors:
+  - family-names: "Neloy"
+    given-names: "Nazifa"
+  - family-names: "Nova"
+    given-names: "Sadia Islam"
+    affiliation: "Chittagong University of Engineering & Technology (CUET), Bangladesh"
+license: MIT
+repository-code: "https://github.com/NazifaNeloy/pimas-memory-injection"

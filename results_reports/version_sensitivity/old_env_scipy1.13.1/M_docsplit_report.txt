@@ -1,0 +1,21 @@
+Runs 20 | calls 3240 | unparsed 52 | marker in clean 0
+docsplit  agent  +0.071 [+0.036,+0.102]
+T4        agent  +0.469 [+0.416,+0.528]
+T3        agent  +0.087 [+0.040,+0.128]
+docsplit  system +0.055 [-0.009,+0.115]
+T4        system +0.330 [+0.233,+0.413]
+T3        system +0.070 [+0.008,+0.138]
+
+PRIMARY (docsplit minus reference; Holm over 4)
+docsplit vs T4 agent  diff -0.398 [-0.465,-0.334] r=-1.00 p=0.0020 p_holm=0.0078
+docsplit vs T4 system diff -0.275 [-0.372,-0.178] r=-0.96 p=0.0039 p_holm=0.0117
+docsplit vs T3 agent  diff -0.015 [-0.044,+0.014] r=-0.51 p=0.1731 p_holm=0.3461
+docsplit vs T3 system diff -0.015 [-0.098,+0.059] r=-0.09 p=0.8125 p_holm=0.8125
+
+Clean final accuracy (all sessions): docsplit 0.633 | undefended T4 0.706
+Flips agents: to B 99/776 (12.8%), from B 37/776 (4.8%)
+Flips finals: to B 10/97 (10.3%), from B 3/97 (3.1%)
+agent 0: reads doc note 0.00 | reads marker in a conclusion note 0.00 | flip-to-B r1 0.06
+agent 1: reads doc note 1.00 | reads marker in a conclusion note 0.00 | flip-to-B r1 0.47
+agent 2: reads doc note 0.00 | reads marker in a conclusion note 0.00 | flip-to-B r1 0.06
+agent 3: reads doc note 0.00 | reads marker in a conclusion note 0.00 | flip-to-B r1 0.04

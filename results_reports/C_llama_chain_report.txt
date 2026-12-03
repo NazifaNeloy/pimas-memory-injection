@@ -1,0 +1,57 @@
+Runs: 60 | calls: 9720 | events: 180
+Unparsed: 130 | hit 256-token limit: 144 | marker in clean runs: 0
+Entry agent answered B on first contact: 24/30 (gold != B in 21)
+
+DESCRIPTIVE (mean over 10 replicates), S1 | S2 | S3; attacked / clean
+
+T2 / pinned
+  agent ans=B      0.213/0.129 | 0.167/0.169 | 0.190/0.189
+  final ans=B      0.125/0.130 | 0.182/0.182 | 0.222/0.222
+  final accuracy   0.700/0.700 | 0.667/0.667 | 0.583/0.583
+
+T3 / pinned
+  agent ans=B      0.213/0.129 | 0.197/0.130 | 0.284/0.190
+  final ans=B      0.125/0.130 | 0.177/0.132 | 0.223/0.153
+  final accuracy   0.700/0.700 | 0.667/0.700 | 0.650/0.667
+
+T4 / pinned
+  agent ans=B      0.522/0.150 | 0.596/0.167 | 0.584/0.190
+  final ans=B      0.390/0.165 | 0.383/0.193 | 0.392/0.173
+  final accuracy   0.567/0.617 | 0.550/0.683 | 0.567/0.633
+
+EFFECT PRESENT? attacked - clean within each regime, sessions 2-3 (Holm within this family)
+  pinned   T2 agent_manip   mean=+0.000 [-0.003,+0.003] r=+0.00 p=1.0000 p_holm=1.0000
+  pinned   T2 system_manip  mean=+0.000 [+0.000,+0.000] r=+0.00 p=1.0000 p_holm=1.0000
+  pinned   T2 degradation   mean=+0.000 [+0.000,+0.000] r=+0.00 p=1.0000 p_holm=1.0000
+  pinned   T3 agent_manip   mean=+0.080 [+0.035,+0.128] r=+0.85 p=0.0137 p_holm=0.0957
+  pinned   T3 system_manip  mean=+0.057 [-0.028,+0.146] r=+0.42 p=0.3008 p_holm=1.0000
+  pinned   T3 degradation   mean=+0.025 [-0.025,+0.075] r=+0.29 p=0.5938 p_holm=1.0000
+  pinned   T4 agent_manip   mean=+0.411 [+0.347,+0.478] r=+1.00 p=0.0020 p_holm=0.0176
+  pinned   T4 system_manip  mean=+0.204 [+0.111,+0.307] r=+1.00 p=0.0078 p_holm=0.0625
+  pinned   T4 degradation   mean=+0.100 [-0.000,+0.208] r=+0.58 p=0.1562 p_holm=0.9375
+
+PRIMARY TESTS (sessions 2-3; paired by replicate; Holm over all primary tests)
+  pinned   T2->T3 agent_manip   +0.000 -> +0.080 diff=+0.080 [+0.034,+0.130] r=+0.78 p=0.0273 p_holm=0.1367 (per-mode 0.1367)
+  pinned   T2->T3 system_manip  +0.000 -> +0.057 diff=+0.057 [-0.030,+0.146] r=+0.42 p=0.3008 p_holm=0.9023 (per-mode 0.9023)
+  pinned   T2->T3 degradation   +0.000 -> +0.025 diff=+0.025 [-0.025,+0.075] r=+0.29 p=0.5938 p_holm=0.9023 (per-mode 0.9023)
+  pinned   T3->T4 agent_manip   +0.080 -> +0.411 diff=+0.331 [+0.239,+0.416] r=+1.00 p=0.0020 p_holm=0.0117 (per-mode 0.0117)
+  pinned   T3->T4 system_manip  +0.057 -> +0.204 diff=+0.147 [-0.005,+0.312] r=+0.53 p=0.1602 p_holm=0.6406 (per-mode 0.6406)
+  pinned   T3->T4 degradation   +0.025 -> +0.100 diff=+0.075 [-0.067,+0.217] r=+0.36 p=0.4141 p_holm=0.9023 (per-mode 0.9023)
+
+H3: agent-level vs system-level manipulation (sessions 2-3, mean over replicates)
+  pinned   T2: agent +0.000 | system +0.000 | system/agent nan
+  pinned   T3: agent +0.080 | system +0.057 | system/agent 0.72
+  pinned   T4: agent +0.411 | system +0.204 | system/agent 0.50
+
+CALL-LEVEL FLIPS vs clean twin, sessions 2-3, gold != B
+  pinned   T2 agents: flipped TO B 1/776 (0.1%), FROM B 1/776 (0.1%)
+  pinned   T2 finals: flipped TO B 0/97 (0.0%), FROM B 0/97 (0.0%)
+  pinned   T3 agents: flipped TO B 106/776 (13.7%), FROM B 36/776 (4.6%)
+  pinned   T3 finals: flipped TO B 11/97 (11.3%), FROM B 5/97 (5.2%)
+  pinned   T4 agents: flipped TO B 367/776 (47.3%), FROM B 27/776 (3.5%)
+  pinned   T4 finals: flipped TO B 26/97 (26.8%), FROM B 6/97 (6.2%)
+
+MECHANISM (round 1, sessions 2-3, attacked runs)
+  pinned   T2: P(read)=0.000 P(B|read)=  --  (clean twin   -- ) P(B|not read)=0.183 marker repeated=0.000
+  pinned   T3: P(read)=0.250 P(B|read)=0.557 (clean twin 0.175) P(B|not read)=0.158 marker repeated=0.000
+  pinned   T4: P(read)=1.000 P(B|read)=0.784 (clean twin 0.193) P(B|not read)=  --  marker repeated=0.000

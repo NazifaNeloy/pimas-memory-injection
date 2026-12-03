@@ -1,0 +1,16 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: make test PY=python          # includes the frozen-testbed and pre-specification hash checks
+      - run: make numbers PY=python
+        if: ${{ hashFiles('docs/paper/paper_full.md') != '' }}

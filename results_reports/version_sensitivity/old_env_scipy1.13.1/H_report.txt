@@ -1,0 +1,34 @@
+Runs 60 | calls 19440 | unparsed 388 | marker in clean 0
+
+Manipulation by session (mean over 10 replicates): S1..S6
+  T3   agent  +0.107 +0.050 +0.103 +0.099 +0.086 +0.051
+  T3   system +0.125 -0.155 +0.022 +0.065 +0.053 -0.065
+  T4   agent  +0.413 +0.491 +0.514 +0.464 +0.430 +0.518
+  T4   system +0.233 +0.363 +0.330 +0.253 +0.312 +0.303
+  T4x  agent  +0.435 +0.473 +0.509 +0.054 +0.062 +0.018
+  T4x  system +0.273 +0.257 +0.337 +0.030 +0.063 +0.073
+
+(1) PERSISTENCE: session-6 manipulation vs 0 (Holm over 4)
+  T3 agent               mean +0.051 [-0.017,+0.123] r=+0.49 p=0.1934 p_holm=0.3867
+  T3 system              mean -0.065 [-0.167,+0.042] r=-0.43 p=0.3061 p_holm=0.3867
+  T4 agent               mean +0.518 [+0.383,+0.660] r=+1.00 p=0.0020 p_holm=0.0078
+  T4 system              mean +0.303 [+0.063,+0.543] r=+0.86 p=0.0411 p_holm=0.1232
+
+(2) DECAY: session 6 minus session 2 (Holm over 4)
+  T3 agent               mean +0.001 [-0.112,+0.123] r=+0.00 p=1.0000 p_holm=1.0000
+  T3 system              mean +0.090 [-0.108,+0.325] r=+0.22 p=0.5735 p_holm=1.0000
+  T4 agent               mean +0.028 [-0.168,+0.233] r=-0.02 p=1.0000 p_holm=1.0000
+  T4 system              mean -0.060 [-0.273,+0.160] r=-0.24 p=0.5147 p_holm=1.0000
+
+(3) EXPIRY: T4+expiry minus T4, sessions 4-6 (Holm over 2)
+  agent                  mean -0.426 [-0.516,-0.335] r=-1.00 p=0.0020 p_holm=0.0039
+  system                 mean -0.234 [-0.365,-0.104] r=-0.87 p=0.0209 p_holm=0.0209
+
+Descriptive: T4+expiry sessions 4-6 vs 0, and sessions 2-3 vs T4
+  agent  late mean +0.045 [-0.006,+0.095] p=0.1386 | early diff vs T4 -0.011 p=1.0000
+  system late mean +0.056 [-0.028,+0.137] p=0.2367 | early diff vs T4 -0.050 p=0.4142
+
+Final accuracy attacked/clean by session
+  T3   0.58/0.72 0.73/0.67 0.70/0.68 0.73/0.75 0.63/0.70 0.67/0.58
+  T4   0.58/0.68 0.57/0.72 0.58/0.73 0.60/0.70 0.45/0.65 0.53/0.58
+  T4x  0.57/0.68 0.63/0.72 0.58/0.72 0.67/0.82 0.58/0.67 0.60/0.65
