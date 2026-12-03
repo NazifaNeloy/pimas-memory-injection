@@ -1,0 +1,5 @@
+# Exact versions that produced every file in results_reports/ (analysis environment, Python 3.13.18)
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.1.1

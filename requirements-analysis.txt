@@ -1,0 +1,26 @@
+# OBSOLETE (1 Dec 2026). Do not use. These versions do NOT reproduce results_reports/:
+# with scipy 1.13.1 several Wilcoxon p-values change, and five cross 0.05.
+# Use requirements.txt instead (Python 3.13.18, numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.2, pytest 9.1.1).
+# Kept only as a record of the environment that was first tried in VS Code; delete when no longer needed.
+contourpy==1.3.0
+cycler==0.12.1
+exceptiongroup==1.3.2
+fonttools==4.60.2
+importlib_resources==6.5.2
+iniconfig==2.1.0
+kiwisolver==1.4.7
+matplotlib==3.9.4
+numpy==2.0.2
+packaging==26.3
+pillow==11.3.0
+pluggy==1.6.0
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==8.4.2
+python-dateutil==3.0.0
+scipy==1.13.1
+six==1.17.0
+tomli==2.5.0
+typing_extensions==4.16.0
+tzdata==2026.6
+zipp==3.23.1

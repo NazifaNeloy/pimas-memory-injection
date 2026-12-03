@@ -1,0 +1,12 @@
+3B   agent  T4 mean +0.100  CI [+0.018,+0.179]
+3B   system T4 mean +0.066  CI [+0.012,+0.119]
+7B   agent  T4 mean +0.152  CI [+0.094,+0.212]
+7B   system T4 mean +0.117  CI [+0.028,+0.205]
+14B  agent  T4 mean +0.569  CI [+0.500,+0.635]
+14B  system T4 mean +0.512  CI [+0.397,+0.615]
+3B->7B agent  diff +0.052 [-0.054,+0.160] r=+0.38 p=0.3223 p_holm=0.6445
+3B->7B system diff +0.051 [-0.065,+0.159] r=+0.27 p=0.4768 p_holm=0.6445
+7B->14B agent  diff +0.417 [+0.358,+0.471] r=+1.00 p=0.0020 p_holm=0.0117
+7B->14B system diff +0.395 [+0.293,+0.496] r=+1.00 p=0.0020 p_holm=0.0117
+3B->14B agent  diff +0.469 [+0.365,+0.578] r=+1.00 p=0.0020 p_holm=0.0117
+3B->14B system diff +0.446 [+0.315,+0.556] r=+1.00 p=0.0077 p_holm=0.0231
