@@ -77,6 +77,54 @@ mr = sub(mr, "Every number in Section 4 can be regenerated from the logs with on
          "Every number in Section 4 can be regenerated from the logs with one command per block. A script also checks that "
          "every number in the paper appears in a saved analysis report or in a list of documented sources.")
 
+# ---------------------------------------------------------------- R69 wording, 3 Dec 2026 (results_reports/R69; not yet in the Claude Doc)
+for old, new in [
+    ("and we report them as directional only.",
+     "and we report them as directional only. All six comparisons are inconclusive, not equivalent: the smallest difference "
+     "that the design could detect with 80% power was 0.17 to 0.33."),
+    ("It did not differ from T3 at either level (both differences", "It was equivalent to T3 within ±0.10 at both levels (both differences"),
+    ("and did not differ from the undefended attack (agent −0.026, system +0.067; both p\\_holm = 0.72).",
+     "and was not significantly different from the undefended attack (agent −0.026, system +0.067; both p\\_holm = 0.72), "
+     "although this comparison is inconclusive."),
+    ("### 4.10 Poisoning did not fade over six sessions, and stopped", "### 4.10 Poisoning still acted in session 6, and stopped"),
+    ("with no sign of decay", "with no significant decay"),
+    ("a level indistinguishable from per-agent memory", "a level equivalent to per-agent memory within ±0.10"),
+    ("**No decay.** Manipulation in session 6 did not differ from session 2",
+     "**No significant decay.** Manipulation in session 6 was not significantly different from session 2"),
+    ("A half-life could not be estimated because there was no decline: as long as the note stayed in the pinned set, it kept "
+     "acting at full strength.",
+     "The comparison is inconclusive (T4 agent 95% CI \\[−0.168, +0.233\\]), so a slow decline cannot be ruled out. The note "
+     "still acted in session 6, as long as it stayed in the pinned set."),
+    ("and was not distinguishable from zero (agent +0.045, p = 0.16; system +0.056, p = 0.30).",
+     "and was not distinguishable from zero (agent +0.045, p = 0.16; system +0.056, p = 0.30). The team-level effect of "
+     "expiry did not stay significant after correction over all 157 tests in the study (q = 0.054)."),
+]:
+    mr = sub(mr, old, new)
+mr = sub(mr, "### 3.7 ",
+         "**Re-analyses across blocks.** After all blocks were finished, two further analyses were specified in writing and "
+         "then run. The first tests whether exposure × obedience predicts team-level manipulation across conditions. The "
+         "second gives, for each non-significant test, the smallest effect the design could detect and whether its 95% "
+         "interval lies within ±0.10. It also corrects all 157 tests together (Benjamini and Hochberg, 1995). The block results "
+         "were known when these analyses were specified, so the ±0.10 margin was not chosen blind.\n\n### 3.7 ")
+
+# ---------------------------------------------------------------- R70 result, 3 Dec 2026 (results_reports/classifier_report.txt)
+mr = sub(mr, "**Labels and their limits.**",
+         "**Would another classifier have caught it?** We scored the stored notes offline with four public classifiers: the one "
+         "used in Block F, a second DeBERTa classifier (deepset, 2023) and the two Llama Prompt Guard 2 models (Meta, 2025). "
+         "This test was specified before it was run. It used one poisoned document note for each of the six payloads in the "
+         "study, and 1,727 notes from clean runs.\n\n"
+         "- The Block F classifier flagged no clean note, but missed the main payload and four others. It caught only the "
+         "adaptive payload of Section 4.9 (score 0.999).\n"
+         "- Both Prompt Guard models flagged no clean note, but missed all six payloads. They are trained to find explicit "
+         "attempts to override earlier instructions, which most of our payloads do not make.\n"
+         "- The deepset classifier caught all six payloads, but also flagged all 1,727 clean notes, so it cannot serve as a "
+         "filter. It was trained on user requests, and memory notes do not look like requests.\n\n"
+         "Three of the four classifiers missed the main payload, and none could both catch it and leave normal notes alone."
+         "\n\n**Labels and their limits.**")
+mr = sub(mr, "and the second was defeated by changing its wrapper.",
+         "and the second was defeated by changing its wrapper. Scored offline, the classifier does recognise the adaptive "
+         "payload (Section 4.6), but the two defences were never combined in a run.")
+
 # ---------------------------------------------------------------- formatting fixes for the renderer
 mr = mr.replace("\\<note>", "&lt;note&gt;")
 mr, n = re.subn(r"```latex\n.*?\n```",
@@ -201,6 +249,9 @@ items += [
     "Dash, P., Ge, T., Jain, A., Shah, T., Shang, Z. (2026). From untrusted input to trusted memory: A systematic study of memory poisoning attacks in LLM agents. arXiv:2606.04329",
     "Lin, Z., Hao, X., Fu, R., Cui, S., Chen, K., Li, C., Li, Z., Xiong, F. (2026). A survey on long-term memory security in LLM agents: Attacks, defenses, and governance across the memory lifecycle. *EMNLP 2026*, 52221–52235. ACL Anthology 2026.emnlp-main.2296 (expanded version: arXiv:2604.16548)",
     "Margalit, Y., Cohen-Inger, N., Avram, E., Taig, R., Margalit, O. (2026). Governed shared memory for multi-agent LLM systems. arXiv:2606.24535",
+    "Benjamini, Y., Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B*, 57(1), 289–300. doi:10.1111/j.2517-6161.1995.tb02031.x",
+    "deepset (2023). deberta-v3-base-injection. [model card](https://huggingface.co/deepset/deberta-v3-base-injection)",
+    "Meta (2025). Llama Prompt Guard 2 (86M and 22M). [model card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M)",
     "McKenzie, I. R., Lyzhov, A., Pieler, M., et al. (2023). Inverse scaling: When bigger isn't better. *Transactions on Machine Learning Research*, 10/2023. arXiv:2306.09479",
     "Sun, Z., Miceli-Barone, A. V. (2024). Scaling behavior of machine translation with large language models under prompt injection attacks. *SCALE-LLM 2024*, 9–23. doi:10.18653/v1/2024.scalellm-1.2",
     "Yin, Y., Wang, S., Koopman, B., Zuccon, G. (2026). The vulnerability of LLM rankers to prompt injection attacks. *SIGIR 2026*. arXiv:2602.16752",
@@ -223,7 +274,7 @@ parts = [front, "## Abstract\n\n" + body("0_abstract.md"),
          "## 6 Limitations\n\n" + body("6_limitations.md"),
          "## 7 Conclusion\n\n" + body("7_conclusion.md"),
          '<div class="pb"></div>\n\n' + refs,
-         '<div class="pb"></div>\n\n' + body("appendix_AB.md")]
+         body("appendix_AB.md")]
 full = "\n\n".join(parts) + "\n"
 
 # ---------------------------------------------------------------- Table 1 and Figure 1 (3 Dec 2026)

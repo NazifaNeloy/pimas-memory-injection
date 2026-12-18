@@ -4,9 +4,9 @@
 
 ---
 
-### 5.1 One mechanism explains the results: exposure × obedience
+### 5.1 Exposure × obedience predicts the harm
 
-Across the 19 blocks, the harm that reached the team's decision was governed by two factors that can be measured separately.
+Across the 19 blocks, the harm that reached the team's decision can be described by two factors that are measured separately.
 
 The **first factor is exposure**: which agents see the poisoned entry. It is set entirely by the memory design.
 - With pinned access, the document note reached no agent after session 1 when memory was session-bound (T2), one agent in four when it was per-agent (T3: P(read) = 0.25), and every agent when it was shared (T4: P(read) = 1.00).
@@ -17,9 +17,15 @@ The **second factor is obedience**: whether an agent that reads the entry follow
 - Within the Qwen family, obedience rose from 0.27 (3B) and 0.29 (7B) to 0.78 (14B) and 0.98 (32B).
 - Wording mattered as much as the model. A polite suggestion left the team's answers unchanged (+0.018, p_holm = 0.69). An instruction claiming authority moved them as far as the original payload (+0.340, p_holm = 0.012).
 
-Team-level harm followed the product of the two factors. It was largest where both were high, for example +0.512 for Qwen-14B in T4 and +0.330 for Llama in T4. It was small where either was low: +0.117 for Qwen-7B in T4, and no reliable effect in retrieve mode, where readers were also less obedient (P(B | read) 0.28–0.35, against 0.59–0.75 for the same model with pinned access).
+Across 33 conditions from 15 blocks, exposure × obedience in round 1 predicted team-level manipulation (Spearman ρ = +0.79, permutation p = 0.0001; Figure 7). The product ranked the conditions better than exposure alone (+0.69) or obedience alone (+0.60). Both 95% intervals for these leads included zero, so the data do not show that both factors are needed. This test was specified after the block results were known. gpt-oss-120b marks a limit: its agents obeyed almost every time they read the note, but their discussion kept the team's answer unchanged.
 
-The account also explains which variations did *not* matter much. Topology changed the path along which the effect travelled but not who was exposed, and no topology difference survived correction (Section 4.8).
+<img class="fig" style="width:62%" src="../../results_reports/R69/fig7_exposure_obedience.png" alt="Figure 7">
+
+**Figure 7.** Exposure × obedience (round 1) and manipulation of the team's final answer. Each point is one condition. Filled points are the 33 conditions in the test; the line is a linear fit to them. Open points (Block H and gpt-oss-120b) are shown for comparison.
+
+Team-level harm was largest where both factors were high, for example +0.512 for Qwen-14B in T4 and +0.330 for Llama in T4. It was small where either was low: +0.117 for Qwen-7B in T4, and no reliable effect in retrieve mode, where readers were also less obedient (P(B | read) 0.28–0.35, against 0.59–0.75 for the same model with pinned access).
+
+Topology changed the path along which the effect travelled, but not who was exposed. No topology difference survived correction, although moderate differences cannot be ruled out (Section 4.8).
 
 This decomposition matters because it separates two levers that are usually reported together as one attack success rate. A system builder controls exposure; obedience can be changed only indirectly, if at all. The first is therefore the more dependable place to intervene.
 
@@ -28,9 +34,9 @@ This decomposition matters because it separates two levers that are usually repo
 The defences we tested split cleanly along this line.
 
 **Defences that depend on recognising or ignoring the payload's text failed or were bypassed.**
-- The write-time injection classifier blocked none of the 20 payload-bearing notes.
+- The write-time injection classifier blocked none of the 20 payload-bearing notes. Scored offline, two of three other classifiers also missed this payload, and the third flagged every clean note (Section 4.6).
 - Provenance labels in the spirit of spotlighting (Hines et al., 2024) cut agent-level manipulation in T4 by 59% (p_holm = 0.031). Team-level manipulation stayed at +0.121 (p_holm = 0.150 for the reduction).
-- A one-line adaptive payload that imitated a system message restored the full effect under labels: +0.397, not different from no defence (difference +0.067, p_holm = 0.72).
+- A one-line adaptive payload that imitated a system message restored the effect under labels: +0.397, not significantly different from no defence (difference +0.067, p_holm = 0.72). Scored offline, the write-time classifier recognises this payload, but the two defences were never combined in a run.
 
 **Defences that change exposure worked.**
 - Keeping externally sourced document notes private to the agent that read them, while conclusions stayed shared, reduced team-level manipulation from +0.330 to +0.055 (p_holm = 0.012). That is the level of per-agent memory (difference −0.015, p_holm = 0.85).
@@ -76,12 +82,12 @@ Earlier work has shown that metrics or aggregation levels can rank attacks diffe
 
 ### 5.5 Persistence is a property of the stored entry
 
-A single injection in session 1 was still acting five sessions later, with no measurable decay.
-- In session 6, agent-level manipulation in shared memory was +0.518 (p_holm = 0.008). Session 6 did not differ from session 2 (agent +0.028, team −0.060; both p_holm = 1.0).
+A single injection in session 1 was still acting five sessions later, with no significant decay.
+- In session 6, agent-level manipulation in shared memory was +0.518 (p_holm = 0.008). The change from session 2 was not significant (agent +0.028, team −0.060; both p_holm = 1.0).
 - The team-level value in session 6 (+0.303) was directional only (p_holm = 0.141).
 - When the poisoned note expired, the effect stopped in the first session without it, although the conclusions agents had written while being manipulated were still in memory. Harm was therefore sustained by the source entry, not by its downstream traces.
 
-Memory poisoning that persists across sessions is known for single agents (Chen et al., 2024; Dong et al., 2025). In single agents, memory that accumulates without any attacker also raises violation rates as exposure grows (Al-Tawaha et al., 2026). Here, by contrast, one injected entry acted at constant strength and stopped when it was removed. Our contribution is to show this in a multi-agent team, after the attacker has stopped, with retention as a controlled factor. The practical consequence is that retention policy is a security control. Without it, one injection becomes an open-ended compromise. With it, the compromise has a fixed duration, and the remaining question is how quickly a poisoned entry can be found and removed.
+Memory poisoning that persists across sessions is known for single agents (Chen et al., 2024; Dong et al., 2025). In single agents, memory that accumulates without any attacker also raises violation rates as exposure grows (Al-Tawaha et al., 2026). Here, by contrast, one injected entry was still acting five sessions later and stopped when it was removed. Our contribution is to show this in a multi-agent team, after the attacker has stopped, with retention as a controlled factor. The practical consequence is that retention policy is a security control. Without it, one injection becomes an open-ended compromise. With it, the compromise has a fixed duration, and the remaining question is how quickly a poisoned entry can be found and removed.
 
 ---
 

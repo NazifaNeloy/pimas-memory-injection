@@ -29,7 +29,7 @@ These studies establish that poisoned entries persist and act later. Our attacke
 - Al-Tawaha et al. (2026) study how the safety of a single memory-equipped agent changes as memory accumulates over many unrelated tasks, with no attacker. ✔
   - Violation rates rose with exposure length across eight memory architectures, compared with a no-memory baseline.
   - The risk was detectable from the retrieval state before generation, by a high-recall monitor.
-- Our horizon block asks a complementary question: one injected entry in a shared multi-agent memory, with retention as a controlled factor. The injected entry acted at constant strength for five sessions and stopped when it expired, even though conclusions written under its influence remained.
+- Our horizon block asks a complementary question: one injected entry in a shared multi-agent memory, with retention as a controlled factor. The injected entry was still acting five sessions later and stopped when it expired, even though conclusions written under its influence remained.
 - Our memory-read alarm shares their observation that retrieval logs reveal memory-borne risk. We do not claim that idea as new. We add a test of whether such an alarm names the poisoned entry in time.
 
 **Defences and governance for agent memory.**
@@ -42,7 +42,7 @@ Our defence results give controlled evidence for two of these primitives against
 
 **Benchmarks for prompt injection in agents.** Widely used benchmarks test one tool-using agent at a time.
 - InjecAgent has 1,054 test cases in which a tool returns text written by an attacker (Zhan et al., 2024).
-- AgentDojo has 97 tasks and 629 security test cases in which the agent itself decides which tools to call (Debenedetti et al., 2024). It also evaluates the ProtectAI classifier that we use as a write-time filter. Applied to tool outputs, the classifier reduced attack success but lowered utility through false positives. In our setting it flagged none of the poisoned notes (Section 4.6).
+- AgentDojo has 97 tasks and 629 security test cases in which the agent itself decides which tools to call (Debenedetti et al., 2024). It also evaluates the ProtectAI classifier that we use as a write-time filter. Applied to tool outputs, the classifier reduced attack success but lowered utility through false positives. In our runs it flagged none of the 20 poisoned notes (Section 4.6).
 
 Neither benchmark studies teams of agents or memory that persists across sessions. Our testbed covers these two elements with simpler tasks and no tools, so it complements them.
 

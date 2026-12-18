@@ -1,6 +1,6 @@
-# R69 results and the paper changes they require
+# R69 results and the paper changes they required (applied on 3 Dec 2026)
 
-*3 Dec 2026. None of these is in the paper yet. Source: `results_reports/R69/`. The approved plan says these sections change whatever the result shows.*
+*All 13 are in `docs/paper/paper_draft.pdf`. Source: `results_reports/R69/`. The approved plan says these sections change whatever the result shows.*
 
 **What R69 found**
 - **Claim 1 is supported.** Exposure × obedience predicted team-level manipulation: Spearman ρ = +0.79, p = 0.0001, over 33 conditions in 15 blocks.

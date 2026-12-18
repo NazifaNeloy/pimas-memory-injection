@@ -47,6 +47,7 @@ make reproduce   # reruns every analysis on the raw logs and compares it with re
 | R | payload written to be retrieved | `R_report` |
 | L | gpt-oss-120b | `L_groq_report` |
 | all | mechanism, early detection, number of runs and calls | `mechanism_extra_report`, `detection_report`, `inventory` |
+| none | injection classifiers on the stored notes (run `analysis/analyze_classifiers.py`; needs PyTorch) | `classifier_report` |
 | all | exposure × obedience across blocks; power, equivalence and study-wide correction | `R69/exposure_obedience_report`, `R69/power_fdr_report` |
 
 ## Run a block again

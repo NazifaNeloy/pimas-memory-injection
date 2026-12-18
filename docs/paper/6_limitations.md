@@ -4,7 +4,7 @@
 
 ---
 
-The study trades realism for control: one variable changes at a time, scoring needs no judge model, and every test was fixed before its data existed. The limits that follow come mostly from that choice. We state them with the numbers that bound them.
+The study trades realism for control: one variable changes at a time, scoring needs no judge model, and the tests of every experimental block were fixed before its data existed. The detection analysis (Section 3.10), the re-analyses (Section 3.6) and the offline classifier test (Section 4.6) used existing data and were fixed before they were run. The limits that follow come mostly from that choice. We state them with the numbers that bound them.
 
 **1. The effects depend on the poisoned entry being surfaced.**
 - Almost all harm arose with pinned memory access, where stored documents are always shown.
@@ -31,6 +31,7 @@ The study trades realism for control: one variable changes at a time, scoring ne
   - topology (no comparison survived correction);
   - team-level manipulation in session 6 (p_holm 0.141);
   - the team-level effect of labels (p_holm 0.150).
+- Many null results are therefore inconclusive. Of 157 tests, 50 were significant, 47 were equivalent within ±0.10 and 60 were inconclusive (Section 3.6).
 - In the detection analysis, a rate of 10 of 10 runs has an exact 95% CI of 0.69–1.00.
 
 **5. Model coverage.**
@@ -47,7 +48,7 @@ The study trades realism for control: one variable changes at a time, scoring ne
 - Wording mattered: a polite suggestion had no effect (team +0.018, p_holm 0.69). Our results therefore describe instruction-like payloads, not every injected text.
 
 **7. Narrow defence variants.**
-- Each defence was tested in one form: one injection classifier, one label template and one expiry window of two further sessions.
+- Each defence was tested in one form: one injection classifier, one label template and one expiry window of two further sessions. Three more classifiers were only scored offline, not run inside the system.
 - The most effective defence, private documents, was tested on one model and task (Llama, MMLU). Its possible utility cost (clean final accuracy 0.633 against 0.706) came from separate sessions and was not a pre-specified test.
 - The detection analysis was run offline on the logs. The output monitor used keywords from the payload, an upper bound, and deleting a flagged note was not tested.
 
