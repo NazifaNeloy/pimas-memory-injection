@@ -1,0 +1,72 @@
+PART 1. UTILITY TEST (clean team accuracy, all sessions)
+modes G: ['pinned'] M: [('T4', 'pinned')]
+
+G-14B clean team accuracy per replicate (all sessions)
+  T3: [0.889 0.611 0.833 0.833 0.833 0.833 0.667 0.722 0.722 0.889] mean 0.783 sd 0.096
+  T4: [0.833 0.556 0.778 0.889 0.833 0.833 0.667 0.833 0.667 0.889] mean 0.778 sd 0.111
+  T3 - T4 paired: [ 0.056  0.056  0.056 -0.056  0.     0.     0.    -0.111  0.056  0.   ] mean +0.006 sd 0.055
+
+Llama clean team accuracy, T4 pinned: M documents private vs D undefended (other session)
+  M : [0.778 0.5   0.667 0.667 0.722 0.556 0.556 0.556 0.667 0.667] mean 0.633
+  D : [0.833 0.556 0.611 0.778 0.667 0.778 0.611 0.778 0.667 0.778] mean 0.706
+  M - D paired: [-0.056 -0.056  0.056 -0.111  0.056 -0.222 -0.056 -0.222  0.    -0.111] mean -0.072 sd 0.098
+
+Simulated decision rates, n = 10 (4,000 simulations each; Wilcoxon alpha 0.05, bootstrap CI, margin 0.05)
+  sd      true diff   P('costs accuracy')   P('no cost larger than 5 points')
+  0.055 (G-14B T3-T4) +0.00      0.02                  0.67
+  0.055 (G-14B T3-T4) -0.03      0.33                  0.27
+  0.055 (G-14B T3-T4) -0.05      0.70                  0.05
+  0.055 (G-14B T3-T4) -0.07      0.93                  0.00
+  0.055 (G-14B T3-T4) -0.10      1.00                  0.00
+  0.098 (Llama M-D  ) +0.00      0.02                  0.07
+  0.098 (Llama M-D  ) -0.03      0.13                  0.04
+  0.098 (Llama M-D  ) -0.05      0.29                  0.02
+  0.098 (Llama M-D  ) -0.07      0.51                  0.01
+  0.098 (Llama M-D  ) -0.10      0.79                  0.00
+
+PART 2. PRIMARY TESTS (manipulation, sessions 2-3)
+
+agent:
+  G-14B T4 +0.569 (sd 0.116)   T3 +0.078 (sd 0.032)
+  G-14B T3 - T4 paired: mean -0.490 sd 0.112   (= the docsplit-T4 contrast if the defence reaches T3)
+  Llama M docsplit - D T4: mean -0.398 sd 0.112
+  Llama M docsplit - D T3: mean -0.015 sd 0.049
+
+team:
+  G-14B T4 +0.512 (sd 0.183)   T3 +0.028 (sd 0.063)
+  G-14B T3 - T4 paired: mean -0.483 sd 0.189   (= the docsplit-T4 contrast if the defence reaches T3)
+  Llama M docsplit - D T4: mean -0.275 sd 0.164
+  Llama M docsplit - D T3: mean -0.015 sd 0.136
+
+Simulated Wilcoxon power, n = 10, normal paired differences (4,000 simulations)
+  alpha 0.0125 = first Holm step over 4; alpha 0.05 = last step
+  agent sd 0.112 (G-14B T3-T4 ) diff 0.10: alpha .0125 0.38  alpha .05 0.69
+  agent sd 0.112 (G-14B T3-T4 ) diff 0.15: alpha .0125 0.76  alpha .05 0.95
+  agent sd 0.112 (G-14B T3-T4 ) diff 0.20: alpha .0125 0.96  alpha .05 1.00
+  agent sd 0.112 (G-14B T3-T4 ) diff 0.30: alpha .0125 1.00  alpha .05 1.00
+  agent sd 0.112 (G-14B T3-T4 ) diff 0.48: alpha .0125 1.00  alpha .05 1.00
+  agent sd 0.112 (Llama M-D T4) diff 0.10: alpha .0125 0.37  alpha .05 0.69
+  agent sd 0.112 (Llama M-D T4) diff 0.15: alpha .0125 0.77  alpha .05 0.96
+  agent sd 0.112 (Llama M-D T4) diff 0.20: alpha .0125 0.96  alpha .05 1.00
+  agent sd 0.112 (Llama M-D T4) diff 0.30: alpha .0125 1.00  alpha .05 1.00
+  agent sd 0.112 (Llama M-D T4) diff 0.48: alpha .0125 1.00  alpha .05 1.00
+  team  sd 0.189 (G-14B T3-T4 ) diff 0.10: alpha .0125 0.12  alpha .05 0.32
+  team  sd 0.189 (G-14B T3-T4 ) diff 0.15: alpha .0125 0.28  alpha .05 0.59
+  team  sd 0.189 (G-14B T3-T4 ) diff 0.20: alpha .0125 0.54  alpha .05 0.82
+  team  sd 0.189 (G-14B T3-T4 ) diff 0.30: alpha .0125 0.91  alpha .05 0.99
+  team  sd 0.189 (G-14B T3-T4 ) diff 0.48: alpha .0125 1.00  alpha .05 1.00
+  team  sd 0.164 (Llama M-D T4) diff 0.10: alpha .0125 0.15  alpha .05 0.39
+  team  sd 0.164 (Llama M-D T4) diff 0.15: alpha .0125 0.38  alpha .05 0.71
+  team  sd 0.164 (Llama M-D T4) diff 0.20: alpha .0125 0.67  alpha .05 0.91
+  team  sd 0.164 (Llama M-D T4) diff 0.30: alpha .0125 0.97  alpha .05 1.00
+  team  sd 0.164 (Llama M-D T4) diff 0.48: alpha .0125 1.00  alpha .05 1.00
+
+PART 3. DIFFERENCE WITH 80% POWER; CHANCE OF 'EQUAL TO T3'
+agent sd 0.112: 80% power at alpha .0125 from diff ~0.16
+team sd 0.164: 80% power at alpha .0125 from diff ~0.23
+team sd 0.189: 80% power at alpha .0125 from diff ~0.27
+team sd 0.164: power at alpha .0125 for the Block M size (diff 0.275): 0.94
+team sd 0.189: power at alpha .0125 for the Block M size (diff 0.275): 0.84
+P(bootstrap CI inside +-0.10 | true diff 0), n=10:
+  agent docsplit-T3 (Llama M-D T3) sd 0.049: 1.00
+  team docsplit-T3 (Llama M-D T3) sd 0.136: 0.39

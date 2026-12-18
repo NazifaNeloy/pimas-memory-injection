@@ -27,3 +27,6 @@ Checked 3 Dec 2026 against docs/paper/paper_full.md (1,005 numbers; 993 traced t
 # Not data (version strings and hashes; false positives of the linter)
 3.13 Python version
 35687255 prefix of the ARC question-set SHA-256
+
+# Study totals (18 Dec 2026, after Block M2)
+217836 all model calls: 213,516 answer-stage calls in results_reports/inventory.txt (21 blocks, 1,262 runs) + 4,320 note-writing calls of Block W (results_reports/W_report.txt; stored as event rows that inventory.py skips). Counting the note calls was decided by the first author on 16 Dec 2026.

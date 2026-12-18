@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 OUT = os.path.join(ROOT, "out", "reproduce")
 ANSWER = ["D_qwen_answer", "D_llama_answer", "E_llama_arc", "C_llama_chain", "C_llama_full", "G_qwen3b", "G_qwen7b_4bit",
-          "G_qwen14b", "G_qwen32b"]
+          "G_qwen14b", "G_qwen32b", "W_llama_notes"]
 
 R69 = ["D_qwen_answer", "D_llama_answer", "E_llama_arc", "F_llama_defences", "G_qwen3b", "G_qwen7b_4bit", "G_qwen14b",
        "G_qwen32b", "C_llama_chain", "C_llama_full", "M_llama_docsplit", "AD_llama_labels", "MA_llama_docsplit_adaptive",
@@ -41,6 +41,8 @@ JOBS.update({
     "L_groq_report": ("analyze_L.py", ["L_groq"]),
     "mechanism_extra_report": ("analyze_mechanism_extra.py", []),
     "detection_report": ("analyze_detection.py", []),
+    "W_report": ("analyze_W.py", []),
+    "M2_report": ("analyze_M2.py", []),
     "inventory": ("inventory.py", []),
     "R69/exposure_obedience_report": ("analyze_exposure_obedience.py", ["@", *R69]),
     "R69/power_fdr_report": ("analyze_power_fdr.py", ["@"]),

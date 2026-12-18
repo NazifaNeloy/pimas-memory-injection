@@ -1,0 +1,23 @@
+block                          runs    calls
+AD_llama_labels                  20     3240
+A_qwen_star                     120    19440
+B_llama_star                    120    19440
+C_llama_chain                    60     9720
+C_llama_full                     60     9720
+D_llama_answer                   60     9720
+D_pilot                          18     2916   (pilot, not used for inference)
+D_qwen_answer                   120    19440
+E_llama_arc                      60     9720
+F_llama_defences                 80    12960
+G_qwen14b                        60     9720
+G_qwen32b                        60     9720
+G_qwen3b                         60     9720
+G_qwen7b_4bit                    60     9720
+H                                60    19440
+L_groq                           12     1296
+MA_llama_docsplit_adaptive       20     3240
+M_llama_docsplit                 20     3240
+P_llama_wording                  30     4860
+R_llama_retrieval                60     9720
+
+TOTAL excluding pilot: 19 blocks, 1142 runs, 194076 model calls

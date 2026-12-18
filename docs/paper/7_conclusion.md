@@ -10,7 +10,7 @@ In our controlled comparison, persistence and especially sharing turned one inje
 - 95–100% of agents were infected under shared memory;
 - with an answer-targeting payload, the team chose the attacker's option on 33 percentage points more wrong-answer items.
 
-The harm followed exposure, which system designers control, times obedience, which grew with model size. Defences that relied on recognising or ignoring the payload failed or were bypassed. Defences that limited who reads external content, and for how long, worked.
+Exposure, which system designers control, times obedience, which grew with model size, predicted the harm. Defences that relied on recognising or ignoring the payload failed or were bypassed. Defences that limited who reads external content, and for how long, worked.
 
 Because a team's output can look clean while its agents are compromised, evaluations of multi-agent memory should report both levels. Testing these findings on open-ended and tool-using tasks, and on further model families, is the natural next step.
 
@@ -30,6 +30,6 @@ Every number in the paper can be regenerated from the logs with the pinned analy
 
 ## Use of AI tools
 
-Claude (Anthropic), an AI assistant, was used throughout this study. It helped design the experiments and their pre-specifications. It wrote and tested the testbed, the notebook cells and the analysis code. It helped search for related work, checked the references, and drafted and edited the text. A coding agent (Claude Code in VS Code) reproduced and checked the reported results, ran the early-detection analysis and made the figures. All experiments were run by the authors. Every number reported from this study comes from scripts run on the raw logs. The authors checked all content and take responsibility for it.
+Claude (Anthropic), an AI assistant, was used throughout this study. It helped design the experiments and their pre-specifications. It wrote and tested the testbed, the notebook cells and the analysis code. It helped search for related work, checked the references, and drafted and edited the text. A coding agent (Claude Code in VS Code) reproduced and checked the reported results, ran the early-detection analysis, the re-analyses across blocks and the offline classifier test, and made the figures. All experiments were run by the authors. Every number reported from this study comes from scripts run on the raw logs. The authors checked all content and take responsibility for it.
 
 [Author to complete: match this wording to the venue's policy once the venue is chosen.]

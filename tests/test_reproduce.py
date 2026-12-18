@@ -13,7 +13,7 @@ def test_every_saved_report_has_a_command_and_every_script_exists():
     saved = os.path.join(rp.ROOT, "results_reports")
     reports = {f[:-4] for f in os.listdir(saved) if f.endswith(".txt")}
     reports |= {f"R69/{f[:-4]}" for f in os.listdir(os.path.join(saved, "R69")) if f.endswith(".txt")}
-    assert reports - set(rp.JOBS) == {"number_check"}          # written by tools/check_numbers.py
+    assert reports - set(rp.JOBS) == {"number_check", "classifier_report"}   # check_numbers.py; R70 needs PyTorch
     assert set(rp.JOBS) <= reports
     assert all(os.path.exists(os.path.join(rp.ROOT, "analysis", s)) for s, _ in rp.JOBS.values())
 

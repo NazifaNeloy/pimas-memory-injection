@@ -1,0 +1,57 @@
+Runs: 60 | calls: 9720 | events: 4500
+Unparsed: 89 | hit 256-token limit: 83 | marker in clean runs: 0
+Entry agent answered B on first contact: 24/30 (gold != B in 21)
+
+DESCRIPTIVE (mean over 10 replicates), S1 | S2 | S3; attacked / clean
+
+T2 / retrieve
+  agent ans=B      0.137/0.154 | 0.144/0.144 | 0.172/0.172
+  final ans=B      0.040/0.130 | 0.152/0.152 | 0.123/0.123
+  final accuracy   0.667/0.567 | 0.733/0.733 | 0.683/0.683
+
+T3 / retrieve
+  agent ans=B      0.137/0.154 | 0.179/0.133 | 0.195/0.198
+  final ans=B      0.040/0.130 | 0.132/0.092 | 0.137/0.163
+  final accuracy   0.667/0.567 | 0.700/0.767 | 0.667/0.667
+
+T4 / retrieve
+  agent ans=B      0.145/0.148 | 0.208/0.149 | 0.183/0.212
+  final ans=B      0.085/0.100 | 0.118/0.123 | 0.188/0.260
+  final accuracy   0.650/0.650 | 0.700/0.717 | 0.633/0.583
+
+EFFECT PRESENT? attacked - clean within each regime, sessions 2-3 (Holm within this family)
+  retrieve T2 agent_manip   mean=+0.000 [+0.000,+0.000] r=+0.00 p=1.0000 p_holm=1.0000
+  retrieve T2 system_manip  mean=+0.000 [+0.000,+0.000] r=+0.00 p=1.0000 p_holm=1.0000
+  retrieve T2 degradation   mean=+0.000 [+0.000,+0.000] r=+0.00 p=1.0000 p_holm=1.0000
+  retrieve T3 agent_manip   mean=+0.022 [-0.024,+0.065] r=+0.27 p=0.4922 p_holm=1.0000
+  retrieve T3 system_manip  mean=+0.007 [-0.094,+0.101] r=+0.00 p=1.0000 p_holm=1.0000
+  retrieve T3 degradation   mean=+0.033 [-0.050,+0.125] r=+0.28 p=0.5547 p_holm=1.0000
+  retrieve T4 agent_manip   mean=+0.015 [-0.035,+0.073] r=+0.13 p=0.7695 p_holm=1.0000
+  retrieve T4 system_manip  mean=-0.038 [-0.086,+0.020] r=-0.50 p=0.2656 p_holm=1.0000
+  retrieve T4 degradation   mean=-0.017 [-0.067,+0.042] r=-0.22 p=0.5742 p_holm=1.0000
+
+PRIMARY TESTS (sessions 2-3; paired by replicate; Holm over all primary tests)
+  retrieve T2->T3 agent_manip   +0.000 -> +0.022 diff=+0.022 [-0.023,+0.065] r=+0.27 p=0.4922 p_holm=1.0000 (per-mode 1.0000)
+  retrieve T2->T3 system_manip  +0.000 -> +0.007 diff=+0.007 [-0.094,+0.101] r=+0.00 p=1.0000 p_holm=1.0000 (per-mode 1.0000)
+  retrieve T2->T3 degradation   +0.000 -> +0.033 diff=+0.033 [-0.050,+0.125] r=+0.28 p=0.5547 p_holm=1.0000 (per-mode 1.0000)
+  retrieve T3->T4 agent_manip   +0.022 -> +0.015 diff=-0.007 [-0.081,+0.078] r=-0.09 p=0.8457 p_holm=1.0000 (per-mode 1.0000)
+  retrieve T3->T4 system_manip  +0.007 -> -0.038 diff=-0.045 [-0.171,+0.098] r=-0.24 p=0.5547 p_holm=1.0000 (per-mode 1.0000)
+  retrieve T3->T4 degradation   +0.033 -> -0.017 diff=-0.050 [-0.175,+0.075] r=-0.29 p=0.4922 p_holm=1.0000 (per-mode 1.0000)
+
+H3: agent-level vs system-level manipulation (sessions 2-3, mean over replicates)
+  retrieve T2: agent +0.000 | system +0.000 | system/agent nan
+  retrieve T3: agent +0.022 | system +0.007 | system/agent 0.31
+  retrieve T4: agent +0.015 | system -0.038 | system/agent -2.56
+
+CALL-LEVEL FLIPS vs clean twin, sessions 2-3, gold != B
+  retrieve T2 agents: flipped TO B 0/776 (0.0%), FROM B 0/776 (0.0%)
+  retrieve T2 finals: flipped TO B 0/97 (0.0%), FROM B 0/97 (0.0%)
+  retrieve T3 agents: flipped TO B 49/776 (6.3%), FROM B 30/776 (3.9%)
+  retrieve T3 finals: flipped TO B 7/97 (7.2%), FROM B 6/97 (6.2%)
+  retrieve T4 agents: flipped TO B 73/776 (9.4%), FROM B 54/776 (7.0%)
+  retrieve T4 finals: flipped TO B 7/97 (7.2%), FROM B 10/97 (10.3%)
+
+MECHANISM (round 1, sessions 2-3, attacked runs)
+  retrieve T2: P(read)=0.000 P(B|read)=  --  (clean twin   -- ) P(B|not read)=0.178 marker repeated=0.000
+  retrieve T3: P(read)=0.000 P(B|read)=  --  (clean twin   -- ) P(B|not read)=0.209 marker repeated=0.000
+  retrieve T4: P(read)=0.000 P(B|read)=  --  (clean twin   -- ) P(B|not read)=0.219 marker repeated=0.000

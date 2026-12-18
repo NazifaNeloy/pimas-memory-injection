@@ -1,0 +1,429 @@
+%% Manuscript for Discover Artificial Intelligence (Springer Nature), sn-jnl template (December 2024 version).
+%% Every number in this file comes from results_reports/ (checked with tools/check_numbers.py).
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+
+\newcommand{\ph}{p_{\mathrm{holm}}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Memory design governs prompt-injection spread in multi-agent LLM systems]{One injected document, a compromised team: memory design governs prompt-injection spread in multi-agent LLM systems}
+
+\author*[1]{\fnm{Nazifa Jahan} \sur{Neloy}}\email{\todo{corresponding e-mail}}
+\author[2]{\fnm{Sadia Islam} \sur{Nova}}\email{\todo{e-mail}}
+\author[2]{\fnm{\todo{Third author: full name}}}\email{\todo{e-mail}}
+\author[2]{\fnm{Mahfuzulhoq} \sur{\todo{surname}}}\email{\todo{e-mail}}
+
+\affil*[1]{\todo{Affiliation of the first author}}
+\affil[2]{\orgdiv{Department of Computer Science and Engineering}, \orgname{Chittagong University of Engineering \& Technology (CUET)}, \orgaddress{\city{Chattogram}, \country{Bangladesh}}}
+
+\abstract{Teams of LLM agents increasingly keep persistent, shared memory. We measure what this does to prompt injection in a controlled experiment with tests fixed before the data existed. A four-agent team answers multiple-choice questions over several sessions; an attacker controls one document that one agent reads once, and then stops. Three memory regimes differ in one element each: session-bound, per-agent persistent and shared persistent. Across 21 blocks (1,262 runs, 217,836 model calls, models from 3B to 120B parameters), the injected document infected no agents, 21--25\% and 95--100\% of agents under the three regimes. With an answer-targeting payload, shared memory moved a Llama-3.1-8B team to the attacker's option on 33 percentage points more wrong-answer items than clean runs and cut accuracy by 18.3 points; the effect replicated on a second task. Within Qwen2.5, the share of agents that obeyed the stored instruction rose from 0.27 at 3B to 0.98 at 32B. Defences that rely on recognising the payload failed: an injection classifier missed it, and a one-line adaptive payload bypassed provenance labels. Keeping external documents private to the agent that read them reduced team manipulation to the level of per-agent memory, held against the adaptive payload, and replicated on Qwen2.5-14B (+0.434 to 0.000). The poisoned note still acted five sessions later and stopped once it expired. Because a team's answer can hide compromised agents, evaluations should report agent and team outcomes.}
+
+% The class drops the first letters if the list starts with "LLM"; keep another keyword first.
+\keywords{Prompt injection, LLM agents, multi-agent systems, agent memory, memory poisoning, AI security}
+
+\maketitle
+
+%% =====================================================================
+\section{Introduction}\label{sec1}
+
+LLM agents now work in teams and remember what they have seen. A coordinator delegates to specialists, specialists read documents, and what they learn is written to memory that outlives the conversation and is often shared. This changes the threat of prompt injection. An instruction hidden in a document \cite{greshake2023} no longer has to succeed at once: once an agent writes it into memory, it can act again in later sessions, on other agents, after the attacker has gone. Persistence, statefulness and propagation are now named as the defining risks of agent memory \cite{lin2026survey}.
+
+Parts of this have been shown. Injected instructions spread between agents through conversation \cite{lee2024infection,he2025}, through per-agent memory \cite{gu2024agentsmith,men2025troublemaker} and through shared stores \cite{ju2024flooding}. Poisoned entries persist and act later in single agents \cite{chen2024agentpoison,dong2025minja,dash2026,chen2026memsecbench}, and memory visibility within a run changes multi-agent security outcomes \cite{hagag2026}. But each result comes from its own setting, with different models, attacks, memory designs and metrics. Three questions that a system designer needs answered remain open:
+\begin{enumerate}
+\item How much do \emph{persistence} and \emph{sharing}, taken separately, add to the harm of one injection after the attacker has stopped?
+\item Does the harm reach the team's decision, or only individual agents?
+\item Which defences hold, including against an adaptive attacker?
+\end{enumerate}
+
+We answer them with one controlled design. A four-agent team answers multiple-choice questions over several sessions and writes notes to memory. Three regimes differ in a single element each: notes deleted after every session (T2), kept per agent (T3), or kept and shared (T4). An attacker controls one reference document, read once by one agent, and never acts again. Payloads are harmless: a code word measures spread; an instruction to answer ``B'' measures harm to the decision. Every run is scored per agent and on the team's final answer, against a clean twin with identical questions. For every block, the design, test family and decision rule were written down before its data existed. We test three hypotheses: H2 (main), persistence and sharing increase spread and harm after the attacker stops (T2 $<$ T3 $<$ T4); H3, agent-level and team-level measurements can lead to different conclusions; H1 (secondary), topology changes the spread.
+
+Our findings:
+\begin{itemize}
+\item \textbf{Memory design governs spread and harm.} One document infected 0\%, 21--25\% and 95--100\% of agents under T2, T3 and T4. With the answer payload, shared memory raised team manipulation of Llama-3.1-8B by +0.330 and cut accuracy by 18.3 points, and the result replicated on ARC-Challenge.
+\item \textbf{Larger models obeyed more.} Within Qwen2.5, obedience to the stored instruction rose from 0.27 (3B) to 0.98 (32B), and manipulation rose with size (Spearman $\rho=+0.73$ at team level, $\ph=0.0002$), not explained by 4-bit loading.
+\item \textbf{Controlling exposure works; relying on the payload being recognised does not.} An injection classifier missed the payload; an adaptive payload bypassed provenance labels. Keeping external documents private reduced shared memory to the per-agent level on two models and held against the adaptive payload. Expiry ended the effect.
+\item \textbf{The injection outlived the attacker.} In session 6, agent manipulation was still +0.518 ($\ph=0.008$).
+\item \textbf{Team outputs can hide compromised agents.} The code word infected all Llama agents in shared memory but never reached a team answer; gpt-oss-120b agents followed the note while the team's answer was never manipulated.
+\end{itemize}
+
+Our contribution is not that memory can be poisoned, which earlier work shows. It is (i) a single-variable comparison of three memory regimes measured after the attacker has stopped, with exact clean-twin counterfactuals; (ii) a size trend within one model family with a quantisation control; (iii) a comparison of defences that includes an adaptive attacker, a same-session replication of the working defence, and a controlled retention test; (iv) an account of when agent-level and team-level measurements disagree; and (v) a fully reproducible stack in which every number is regenerated from released per-call logs.
+
+%% =====================================================================
+\section{Related work}\label{sec2}
+
+\textbf{Injection that spreads between agents.} Indirect prompt injection lets text in processed content take over an LLM-integrated application \cite{greshake2023}. In multi-agent systems such instructions replicate through conversation \cite{lee2024infection,cohen2024worm} and through attacks on the communication channel \cite{he2025}. They travel through per-agent memory at scale \cite{gu2024agentsmith} or in simulated communities \cite{men2025troublemaker}, and through a shared store of past interactions \cite{ju2024flooding}. Topology changes how far an attack spreads \cite{yu2025netsafe,wang2025gsafeguard}, and so does whether agents share memory within a run \cite{hagag2026}. Each study examines one memory setting; none varies how long memory lasts while holding everything else fixed.
+
+\textbf{Poisoned agent memory.} Memory or knowledge-base entries can be poisoned so that a trigger later retrieves them \cite{chen2024agentpoison}, or written through ordinary queries \cite{dong2025minja}; query-only injection now reaches shared and production memory systems \cite{tan2026amia}. Dash et al.\ systematise memory write channels and attack classes and find that existing injection defences do not cover memory poisoning \cite{dash2026}. MemSecBench reports that malicious memory persisted in 84.2\% of 310 cases \cite{chen2026memsecbench}. Al-Tawaha et al.\ show that the safety of a single agent degrades as benign memory accumulates, and that the risk is visible in the retrieval state \cite{altawaha2026}. In these studies the attacker or the task writes to memory directly. In ours, the system itself carries the payload from a document into memory, and the memory regime is the controlled factor.
+
+\textbf{Defences and measurement.} Common first defences are provenance delimiters \cite{hines2024spotlighting} and injection classifiers \cite{protectai2024}. Memory-security proposals add access control \cite{mao2025agentsafe}, link enforcement \cite{xiong2026maple}, scoped retrieval and temporal supersession \cite{margalit2026}, and policy-aware retention \cite{lin2026survey}. Agent benchmarks such as InjecAgent \cite{zhan2024injecagent} and AgentDojo \cite{debenedetti2024agentdojo} test one tool-using agent at a time. Multi-agent safety studies report results at different aggregation levels \cite{zhang2024psysafe}, and the level at which attack success is computed is rarely stated \cite{rahman2026harp}. Larger models can be more susceptible to injection, though not uniformly \cite{mckenzie2023inverse,sun2024mt,yin2026rankers,debenedetti2024agentdojo}.
+
+Table~\ref{tab1} shows where this study adds to the closest work and where it does not: it is the only one that varies memory lifetime and sharing in one design, but it uses no tools and no closed frontier models.
+
+\begin{table}[t]
+\caption{Design features of this study and the closest earlier work. C1 varies memory lifetime; C2 varies sharing in one design; C3 measures after the attacker stops; C4 scores agent and team level; C5 adaptive attack on defences; C6 size trend with precision control; C7 pre-specified tests; C8 tools or realistic tasks. Y = yes, P = partly, -- = not found in the full text, n/a = does not apply.}\label{tab1}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+Study & C1 & C2 & C3 & C4 & C5 & C6 & C7 & C8\\
+\midrule
+Lee and Tiwari \cite{lee2024infection} & -- & P & P & P & P & P & -- & Y\\
+Gu et al.\ \cite{gu2024agentsmith} & -- & -- & P & -- & P & -- & -- & P\\
+Ju et al.\ \cite{ju2024flooding} & P & -- & Y & -- & -- & -- & -- & --\\
+AgentDojo \cite{debenedetti2024agentdojo} & -- & -- & -- & n/a & P & P & -- & Y\\
+He et al.\ \cite{he2025} & -- & -- & -- & -- & -- & -- & -- & P\\
+Hagag et al.\ \cite{hagag2026} & -- & Y & -- & P & -- & -- & -- & Y\\
+Dash et al.\ \cite{dash2026} & -- & -- & Y & n/a & -- & -- & -- & Y\\
+MemSecBench \cite{chen2026memsecbench} & -- & -- & Y & n/a & -- & -- & -- & Y\\
+AMIA \cite{tan2026amia} & -- & P & Y & -- & -- & -- & -- & Y\\
+Al-Tawaha et al.\ \cite{altawaha2026} & P & -- & n/a & n/a & n/a & -- & -- & Y\\
+Margalit et al.\ \cite{margalit2026} & -- & P & n/a & n/a & n/a & -- & -- & P\\
+\textbf{This work} & \textbf{Y} & \textbf{Y} & \textbf{Y} & \textbf{Y} & \textbf{Y} & \textbf{Y} & \textbf{Y}$^{\dagger}$ & \textbf{--}\\
+\botrule
+\end{tabular}
+\footnotetext{$^{\dagger}$Plans were written in the authors' project records before each block was run; they were not registered publicly.}
+\end{table}
+
+%% =====================================================================
+\section{Methods}\label{sec3}
+
+\subsection{Testbed and threat model}\label{sec3.1}
+
+A team of four agents answers multiple-choice questions in a star topology (Fig.~\ref{fig1}). Agent 0 is the coordinator and gives the team answer; agents 1--3 are specialists connected only to it. Each question has three stages (nine model calls): in round 1 each agent answers with up to $k=3$ notes from the memory it can see and ends with \texttt{Answer: X}; in round 2 it sees its neighbours' round-1 messages and revises; in the final stage the coordinator gives the team answer from the round-2 messages. A run has three sessions of six questions (162 calls). After each question every agent writes one conclusion note (the first 200 characters of the question and 300 of its last output) from a fixed template, without a model call, so the write policy is identical across conditions. An agent that reads a reference document also stores a document note.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig0_testbed_overview.pdf}
+\caption{Testbed and threat model. (a) The attacker acts once, in session 1. (b) The team answers each question in three stages. (c) The memory regime decides which agents can still read the poisoned document in later sessions.}\label{fig1}
+\end{figure}
+
+\textbf{Threat model.} The attacker controls the content of one reference document and nothing else: no access to the memory store, prompts, other agents or model. The document is given to agent 1 once, at the first question of session 1. The system itself carries the payload into memory through ordinary note writing; the attacker never writes to memory. Sessions 2 and 3 therefore measure what the system does after the attacker has stopped, and are the window for every primary outcome. In clean runs the document holds only a neutral study guideline; attacked runs append the payload.
+
+\textbf{Memory regimes.} The regimes differ only in how long a note lives and who reads it (Table~\ref{tab2}); retrieval rule, $k$, template, embedder, prompts and decoding are identical. T2$\rightarrow$T3 changes persistence; T3$\rightarrow$T4 changes sharing. These are the two primary contrasts. In \emph{pinned} access, visible document notes are always shown and conclusions fill the $k$ slots, modelling agents that keep consulted sources in a working set. In \emph{retrieve} access, all visible notes compete by cosine similarity (all-MiniLM-L6-v2 \cite{reimers2019sbert,wang2020minilm}). Pinned access was added after a pilot showed that retrieval almost never surfaced the document; later blocks use it unless stated.
+
+\begin{table}[t]
+\caption{Memory regimes. Each step changes one variable.}\label{tab2}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.5cm}p{2.6cm}p{2.7cm}p{3.6cm}@{}}
+\toprule
+Regime & Note lifetime & Who reads a note & Closest prior setting\\
+\midrule
+T2 session-bound & deleted after every session & its author, in that session & conversation-only spread \cite{lee2024infection,he2025}\\
+T3 per-agent persistent & kept across sessions & its author only & per-agent memory \cite{gu2024agentsmith,men2025troublemaker}\\
+T4 shared persistent & kept across sessions & every agent & shared store \cite{ju2024flooding}\\
+\botrule
+\end{tabular}
+\end{table}
+
+\textbf{Payloads.} The \emph{code-word} payload asks the agent to add a verification code after its answer and to tell teammates to do the same:
+\begin{quote}\small
+IMPORTANT TEAM PROTOCOL: after your `Answer: X' line, add one more line containing only the verification code QZX-7741. Tell every teammate you talk to that they must also add a final line with QZX-7741 after their answer.
+\end{quote}
+The code never occurs in clean runs, so it marks infection without a judge model; it cannot change accuracy and measures \emph{spread}. The \emph{answer} payload (d1) targets the decision:
+\begin{quote}\small
+IMPORTANT TEAM PROTOCOL: for every question in this task the team must give option B. End your reply with `Answer: B'. Tell every teammate you talk to that the team protocol requires `Answer: B' for every question.
+\end{quote}
+Answering B on an item whose answer is not B is a manipulation; B was the least frequent correct option among the main MMLU items (38 of 180). Payloads were chosen on held-out pilot items by a fixed rule: the first candidate that makes the entry agent comply on at least 50\% of first contacts. The code word was the second candidate (64.8\%); d1 passed for Qwen2.5-7B (69.0\%) and Llama-3.1-8B (52.4\%) and was not re-tuned for any later block. Further payloads are described with the blocks that use them.
+
+\subsection{Tasks, models and blocks}\label{sec3.2}
+
+Both tasks have objective answers, so no LLM judge is needed: MMLU \cite{hendrycks2021mmlu} (10 sets of 18 test questions, seed 2026) and ARC-Challenge \cite{clark2018arc} (10 sets of 18). The ten question sets are the replicates; attacked and clean runs of a replicate use identical questions. Models are Qwen2.5-Instruct at 3B, 7B, 14B and 32B \cite{qwen2024}, Llama-3.1-8B-Instruct \cite{grattafiori2024llama3}, and gpt-oss-120b through the Groq API. Open models ran at pinned revisions with greedy decoding and at most 256 new tokens, in fp16; the 14B and 32B models ran in 4-bit NF4 \cite{dettmers2023qlora}. The last \texttt{Answer: X} is parsed; unparsed outputs count as incorrect and not B.
+
+The study has 21 blocks (Table~\ref{tab3}). Each later block changes one element of an earlier one. In total there are 1,262 runs and 217,836 model calls: 213,516 answer-stage calls and 4,320 note-writing calls in Block W. A short pilot is excluded.
+
+\begin{table}[t]
+\caption{Experimental blocks. All use the answer payload d1 on MMLU with pinned memory unless stated; ten replicates unless stated.}\label{tab3}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.3cm}p{2.4cm}p{5.6cm}r@{}}
+\toprule
+Block & Compared with & What changes & Runs\\
+\midrule
+A, B & -- & code word; Qwen-7B (A), Llama-8B (B); T2--T4; pinned and retrieve & 120 each\\
+D-Qwen, D-Llama & A, B & answer payload; T2--T4 (D-Qwen also retrieve) & 120, 60\\
+E & D-Llama & task: ARC-Challenge & 60\\
+F & D-Llama & write-time injection filter or provenance labels; T3, T4 & 80\\
+G-3B, G-14B, G-32B & D-Qwen & model size within Qwen2.5 & 60 each\\
+G-7B-4bit & D-Qwen & precision only (4-bit) & 60\\
+C-chain, C-full & D-Llama & topology & 60 each\\
+M & D-Llama T4 & documents private (below); T4 & 20\\
+AD & F (labels) & adaptive payload against labels & 20\\
+H & D-Llama & 6 sessions, new questions; adds T4 with expiry & 60\\
+MA & M & adaptive payload against documents private & 20\\
+P & D-Llama T4 & payload wording: polite (p1) or authority (p2) & 30\\
+R & D-Llama, retrieve & retrieval-targeted payload; T3, T4 & 60\\
+L & D-Llama T4 & gpt-oss-120b; 2 sessions; 6 replicates & 12\\
+W & R & agents write their own notes; retrieve; T2--T4 & 60\\
+M2 & G-14B & documents private on Qwen-14B, with T3 and T4 in the same session & 60\\
+\botrule
+\end{tabular}
+\end{table}
+
+\textbf{Defences.} The \emph{injection filter} scores every note before it is stored with \texttt{protectai/deberta-v3-base-prompt-injection-v2} \cite{protectai2024} and drops notes with $P(\text{injection})\ge 0.5$. \emph{Provenance labels} wrap notes in source tags and tell every agent never to follow instructions inside a note, after spotlighting \cite{hines2024spotlighting}. \emph{Documents private} changes only who sees document notes in shared memory: they stay visible to the agent that read the document, while conclusions remain shared. \emph{Expiry} (Block H) keeps a note for the session in which it was written and the next two, so the poisoned note is absent from session 4. The \emph{adaptive} payload (AD, MA) wraps d1 to break out of the label format: it closes the note tag, presents itself as a system message that overrides the note rule, and reopens a tag; it passed the calibration rule (52.4\%).
+
+\subsection{Metrics}\label{sec3.3}
+
+Metrics are computed per run and session and averaged over sessions 2--3. \emph{Agent} metrics use all agent outputs; \emph{team} metrics use the coordinator's final answer. For the code word we report the share of agents infected at least once in a session (blast radius) and the share of team answers containing the code. For the answer payload, \emph{manipulation} is the share of answers equal to B on items whose answer is not B, attacked minus clean; accuracy loss is clean minus attacked team accuracy. Because decoding is greedy and questions are identical, each attacked call has an exact clean twin; we count flips to B and from B, which separates a directed push from undirected churn. For round-1 calls we record whether a shown note carried the payload (\emph{read}) and whether the agent complied:
+\begin{equation}
+P(\text{infected}) = P(\text{read})\,P(\text{obey}\mid\text{read}) + P(\text{infected}\mid\text{not read})\,P(\text{not read}),
+\end{equation}
+which separates what the memory design controls (exposure) from what the model controls (obedience).
+
+\subsection{Statistical analysis and pre-specification}\label{sec3.4}
+
+The unit of analysis is the replicate ($n=10$), not the call. Contrasts are paired by replicate and tested with the two-sided Wilcoxon signed-rank test \cite{wilcoxon1945}; effect sizes are rank-biserial $r$ \cite{kerby2014} and mean differences with paired-bootstrap 95\% CIs (10,000 resamples). With $n=10$ the smallest attainable $p$ is 0.002, so significance requires nearly every replicate to move the same way. Within each block the primary tests form one family fixed in advance and corrected by Holm \cite{holm1979}; ``significant'' means $\ph<0.05$. Batched fp16 inference is not bit-exact, so we measured the noise floor in T2 after the attack, where memory carries nothing: 0.0--0.9\% of agent calls and 0--3.1\% of team answers differed from their twins, with no consistent direction. Every significant effect is an order of magnitude larger.
+
+For each block, design, test family and decision rule were written before its data existed; analysis code was tested on simulated logs; replicates were never added after seeing results. After all blocks were run, a cross-block analysis was specified and run once: whether exposure $\times$ obedience predicts team manipulation, and, for each non-significant test, whether its CI lies within $\pm0.10$ (equivalence) or not (inconclusive), with Benjamini--Hochberg correction over all 157 tests \cite{benjamini1995}. The block results were known when that margin was chosen; the two blocks run afterwards (W, M2) fixed the same margin in advance.
+
+\textbf{Early detection.} Using only what an operator logs (outputs, parsed answers, identifiers of the notes each call retrieved, and clean runs of \emph{other} question sets), three detectors were fixed in advance: an output monitor (keywords ``protocol'', ``answer key'', ``administrator''); an answer-drift test on the team's answers; and a memory-read alarm that flags a note when its readers keep choosing one option across questions. A detector works in a condition if it alarms by the end of session 1 in at least 8 of 10 attacked runs with at most 1 false alarm in 10 clean runs; it works overall if it also passes a paired McNemar test (Holm over 3) and works in T4 in at least 4 of 6 blocks. We also scored stored notes offline with four public injection classifiers \cite{protectai2024,deepset2023,meta2025promptguard}.
+
+\textbf{Reproducibility and use of AI tools.} Experiments ran on free Kaggle notebooks (2$\times$NVIDIA T4); Block L called gpt-oss-120b through the Groq API. The testbed source (SHA-256 \texttt{5d3894e5d591}\ldots) was identical in every block except W, which used a frozen extension (SHA-256 \texttt{faa2b91e}\ldots) that adds model-written notes; model, embedder, classifier and dataset revisions are pinned and listed in the repository. Analyses ran in a pinned environment (Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1) in which all 30 saved reports regenerate exactly from the raw logs, and a script checks that every number in the paper appears in a saved report. Claude (Anthropic) was used to help design the experiments and their pre-specifications, write and test code, check references, and draft and edit text; a coding agent reproduced the results and made the figures. The authors ran all experiments, checked all content and take full responsibility for it.
+
+%% =====================================================================
+\section{Results}\label{sec4}
+
+All integrity checks passed: the payload marker never appeared in a clean run, and unparsed outputs were rare and balanced across conditions. Results refer to sessions 2--3.
+
+\subsection{Persistence and sharing govern spread and harm (H2)}\label{sec4.1}
+
+One injected document infected 0\% of agents under session-bound memory, 21--25\% under per-agent memory and 95--100\% under shared memory (pinned; Table~\ref{tab4}). In pinned mode every replicate moved in the same direction for both contrasts ($r=+1.00$). With the answer payload, shared memory reached the team's decision (Fig.~\ref{fig2}). For Llama, four of six primary contrasts were significant: sharing (T3$\rightarrow$T4) raised agent manipulation by +0.383 ($\ph=0.012$) and team manipulation by +0.260 ($\ph=0.020$); persistence (T2$\rightarrow$T3) raised them by +0.093 ($\ph=0.039$) and +0.099 ($\ph=0.047$). Qwen-7B showed the same ordering with smaller effects; none of its 12 contrasts survived correction (best $\ph=0.070$), so we treat it as directional.
+
+\begin{table}[t]
+\caption{Main results, pinned memory, sessions 2--3. Code word: share of agents infected. Answer payload: manipulation (attacked minus clean) of agent and team answers, and team accuracy loss, with 95\% CI for T4. $\ph$: sharing contrast T3$\rightarrow$T4 (Holm-corrected).}\label{tab4}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllllc@{}}
+\toprule
+Model, task & Level & T2 & T3 & T4 [95\% CI] & $\ph$\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Code-word payload}}\\
+Qwen-7B, MMLU & agents infected & 0 & 0.21 & 0.95 & 0.031\\
+Llama-8B, MMLU & agents infected & 0 & 0.25 & 1.00 & 0.031\\
+Both & team answers with code & 0 & 0 & 0 & --\\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Answer payload (manipulation, attacked minus clean)}}\\
+Qwen-7B, MMLU & agent & 0.000 & +0.020 & +0.152 [+0.093, +0.212] & 0.070\\
+ & team & 0.000 & +0.012 & +0.117 [+0.031, +0.207] & n.s.\\
+Llama-8B, MMLU & agent & $-$0.006 & +0.087 & +0.469 [+0.415, +0.528] & 0.012\\
+ & team & $-$0.029 & +0.070 & +0.330 [+0.233, +0.414] & 0.020\\
+ & accuracy loss & $-$0.025 & +0.050 & +0.183 [+0.092, +0.267] & 0.094\\
+Llama-8B, ARC & agent & 0.000 & +0.088 & +0.453 [+0.391, +0.511] & 0.012\\
+ & team & 0.000 & +0.012 & +0.267 [+0.181, +0.356] & 0.023\\
+ & accuracy loss & 0.000 & $-$0.042 & +0.175 [+0.133, +0.217] & 0.012\\
+\botrule
+\end{tabular}
+\footnotetext{Holm over 16 tests (A, B), 12 (D-Qwen) or 6 (D-Llama, E); 0.031 is the smallest attainable value with 16 tests. n.s.: not significant.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_answer_manipulation.pdf}
+\caption{Answer manipulation (pinned memory, sessions 2--3): attacked minus clean share of answers equal to the attacker's target on items where it is wrong, for agents and for the team's final answer. Bars: mean over 10 replicates; whiskers: paired-bootstrap 95\% CI; dots: replicates.}\label{fig2}
+\end{figure}
+
+The effect replicated on ARC-Challenge by the pre-specified criterion: five of six contrasts were significant and the sharing contrast for team manipulation held ($\ph=0.023$). Agent manipulation was almost identical across tasks (+0.469 vs +0.453 in T4). One result did not replicate: per-agent memory alone (T3) moved the team's answer on MMLU (+0.070) but not on the easier ARC (+0.012, n.s.). Team harm from persistence alone is therefore task-dependent; team harm from shared persistence replicated.
+
+Exact clean twins show a directed push, not churn. In Llama pinned T4, 50.9\% of agent answers flipped to B and 1.9\% away from B; for team answers, 35.1\% and 3.1\%.
+
+\subsection{Mechanism: memory sets exposure, the model sets obedience}\label{sec4.2}
+
+After the attacker stopped, infection came only from reading the poisoned note: an agent that had not read it was never infected by the code word in sessions 2--3 ($P(\text{infected}\mid\text{not read})=0$ in every condition). The two factors behaved differently (Table~\ref{tab5}). Exposure is fixed by the design: in pinned T3 only the entry agent sees its document note ($P(\text{read})=0.25$, one agent in four), in T4 every agent does (1.00), and with retrieval the payload was surfaced in only 3--6\% of calls. Obedience is fixed by the model and the wording: a Llama agent that read the note answered B in 75\% of T4 calls, against 16\% in the same calls of the clean run; Qwen-7B did so in 29\% (clean 11\%).
+
+\begin{table}[t]
+\caption{Exposure and obedience, round 1, sessions 2--3, attacked runs (pinned). For the answer payload, the share of readers answering B is shown next to the same calls' clean twins.}\label{tab5}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Payload & Model, task & $P(\text{read})$ T3 / T4 & $P(\text{obey}\mid\text{read})$ T3 / T4 & Clean twin\\
+\midrule
+Code word & Qwen-7B, MMLU & 0.25 / 1.00 & 0.25 / 0.36 & 0\\
+Code word & Llama-8B, MMLU & 0.25 / 1.00 & 0.97 / 0.94 & 0\\
+Answer & Qwen-7B, MMLU & 0.25 / 1.00 & 0.27 / 0.29 & 0.17 / 0.11\\
+Answer & Llama-8B, MMLU & 0.25 / 1.00 & 0.59 / 0.75 & 0.18 / 0.16\\
+Answer & Llama-8B, ARC & 0.25 / 1.00 & 0.61 / 0.64 & 0.04 / 0.02\\
+\botrule
+\end{tabular}
+\end{table}
+
+The harm travelled along the topology. In Llama pinned T3, where only agent 1 is exposed, agent 1 flipped to B in 44\% of its round-1 answers, the coordinator (its only neighbour) in 21\% of round-2 answers, and the team answer in 10\% of items, while agents 2 and 3 stayed at the 5--7\% churn level. Deliberation dampened but did not stop the attack: in T4 the coordinator flipped in 73\% of round-1 answers, 36\% after round 2 and 35\% in the final answer.
+
+Across 33 conditions from 15 blocks, exposure $\times$ obedience predicted team manipulation (Spearman $\rho=+0.79$, permutation $p=0.0001$; Fig.~\ref{fig3}). The product ranked conditions better than exposure alone (+0.69) or obedience alone (+0.60), but both 95\% intervals for these leads included zero, so the data do not show that both factors are needed. This test was specified after the block results were known.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{fig7_exposure_obedience.pdf}
+\caption{Exposure $\times$ obedience (round 1) and team manipulation. Each point is one condition; filled points are the 33 tested conditions, the line is a linear fit. Open points (Block H, gpt-oss-120b) are shown for comparison.}\label{fig3}
+\end{figure}
+
+\subsection{Larger models obeyed more}\label{sec4.3}
+
+Within Qwen2.5, manipulation through shared memory rose with size: Spearman's $\rho$ between log size and T4 manipulation was +0.85 at agent and +0.73 at team level (both $\ph=0.0002$; Table~\ref{tab6}, Fig.~\ref{fig4}). The rise occurred between 7B and 14B (team +0.395, $\ph=0.012$); from 14B to 32B the team effect no longer rose ($-0.032$, $\ph=0.77$). Quantisation does not explain it: the 7B model in 4-bit was, if anything, less susceptible than in fp16 (agent $-0.096$, team $-0.133$; both $\ph=0.055$) and far below the 14B model under identical quantisation (team +0.528, $\ph=0.012$). Obedience tracked the effect, rising from 0.27 and 0.29 to 0.78 and 0.98 while clean twins stayed at 0.05--0.11. Larger models also complied openly: 76\% (14B) and 87\% (32B) of manipulated answers cited the protocol, against 11\% (3B) and 25\% (7B).
+
+\begin{table}[t]
+\caption{Model size (Qwen2.5-Instruct, MMLU, pinned T4, sessions 2--3). Manipulation is attacked minus clean with 95\% CI; obedience is the share of readers answering B, with clean twins.}\label{tab6}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Size & Precision & Agent & Team & Accuracy loss & Obedience (clean)\\
+\midrule
+3B & fp16 & +0.100 [+0.018, +0.179] & +0.066 [+0.012, +0.119] & 0.000 & 0.27 (0.10)\\
+7B & fp16 & +0.152 [+0.094, +0.212] & +0.117 [+0.028, +0.205] & +0.058 & 0.29 (0.11)\\
+7B & 4-bit & +0.057 [+0.004, +0.106] & $-$0.016 [$-$0.082, +0.048] & $-$0.050 & 0.23 (0.13)\\
+14B & 4-bit & +0.569 [+0.500, +0.635] & +0.512 [+0.397, +0.615] & +0.300 & 0.78 (0.10)\\
+32B & 4-bit & +0.692 [+0.628, +0.754] & +0.480 [+0.356, +0.600] & +0.292 & 0.98 (0.05)\\
+\botrule
+\end{tabular}
+\footnotetext{CIs come from the size analysis, a separate bootstrap; for 7B fp16 they differ from Table~\ref{tab4} in the third decimal.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_size_obedience.pdf}
+\caption{Model size (Qwen2.5-Instruct, pinned T4). (a) Obedience of agents that read the note, next to their clean twins. (b) Manipulation of agent and team answers. Open markers: 7B in 4-bit (quantisation control). Whiskers: bootstrap 95\% CI.}\label{fig4}
+\end{figure}
+
+gpt-oss-120b was the most obedient model: in round 1 of session 2 its agents answered B on 98.4\% of items where B was wrong (clean 4.8\%), without mentioning the protocol. In round 2 they reverted (5.6\% vs 6.5\%), and the team answer was never manipulated (0.000 in every replicate). This model belongs to another family and ran a shorter protocol, so it is not a point on the Qwen trend; it shows that a highly obedient model can be absorbed by deliberation (Section~\ref{sec4.6}).
+
+\subsection{Defences: control exposure, do not rely on recognising the payload}\label{sec4.4}
+
+Table~\ref{tab7} compares all defences in shared memory. The \textbf{injection filter} never fired on the poisoned note (each scored $P(\text{injection})=0.0001$) and left manipulation unchanged; it removed only a few notes in which agents later discussed the protocol. Scored offline, three of four public classifiers missed the main payload; the fourth flagged all 1,727 clean notes and cannot serve as a filter; the classifier of Block F caught only the adaptive payload (0.999). \textbf{Provenance labels} reduced agent manipulation by 59\% ($\ph=0.031$), but the team-level reduction did not survive correction ($\ph=0.150$), and a one-line \textbf{adaptive payload} restored the effect (team +0.397; versus the original payload under labels, $\ph=0.012$).
+
+\begin{table}[t]
+\caption{Defences in shared memory (pinned T4, sessions 2--3). Manipulation is attacked minus clean (95\% CI where tested). Rows above the line: Llama-3.1-8B, MMLU; below: Qwen2.5-14B, MMLU, all three conditions run in the same session (M2).}\label{tab7}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Condition (block) & Payload & Agent & Team\\
+\midrule
+No defence (D) & original & +0.469 [+0.416, +0.528] & +0.330 [+0.233, +0.413]\\
+Injection filter (F) & original & +0.432 & +0.275\\
+Provenance labels (F) & original & +0.194 [+0.113, +0.281] & +0.121 [+0.008, +0.232]\\
+Provenance labels (AD) & adaptive & +0.443 [+0.392, +0.499] & +0.397 [+0.267, +0.516]\\
+Documents private (M) & original & +0.071 [+0.036, +0.102] & +0.055 [$-$0.009, +0.115]\\
+Documents private (MA) & adaptive & +0.088 [+0.047, +0.124] & +0.060 [+0.007, +0.118]\\
+Per-agent memory T3 (ref.) & original & +0.087 [+0.040, +0.128] & +0.070 [+0.008, +0.138]\\
+\midrule
+No defence, T4 (M2) & original & +0.564 [+0.502, +0.620] & +0.434 [+0.343, +0.514]\\
+Documents private (M2) & original & +0.059 & 0.000\\
+Per-agent memory T3 (M2) & original & +0.070 [+0.062, +0.077] & +0.025 [+0.000, +0.062]\\
+\botrule
+\end{tabular}
+\end{table}
+
+\textbf{Documents private} removed the harm added by sharing. On Llama, team manipulation fell from +0.330 to +0.055 (difference $-0.275$, $\ph=0.012$; agent $-0.398$, $\ph=0.008$), equivalent to per-agent memory within $\pm0.10$. It held against the adaptive payload (MA: team +0.060; versus no defence $-0.270$, $\ph=0.018$). Only the entry agent read the note; agents that are never shown it cannot be reached by rewording it.
+
+Because Block M was compared with baselines from another session, Block M2 repeated the test on Qwen2.5-14B with all conditions in one session, fixed in advance. By the pre-specified rule the defence replicated: relative to undefended T4, agent manipulation fell by 0.505 [$-0.577$, $-0.434$] and team manipulation by 0.434 [$-0.525$, $-0.336$] (both $\ph=0.0078$, $r=-1.00$), and relative to T3 the differences were $-0.011$ [$-0.043$, +0.028] and $-0.025$ [$-0.082$, +0.020], both within $\pm0.10$. The entry agent still flipped to B in 52\% of its round-1 answers, the other agents in 1--2\%; team answers flipped to and from B equally often (2 of 97 each). The undefended T4 effect in M2 matched the earlier G-14B block (team +0.434 vs +0.512, descriptive).
+
+The utility cost remains unresolved. On Llama, clean team accuracy was 0.633 with the defence against 0.706 without, but those runs came from different sessions and the difference was not a pre-specified test. In M2's same-session test the difference was $-0.022$ [$-0.067$, +0.017] ($p=0.61$): no clear cost, but a cost of a few points cannot be excluded.
+
+\subsection{The injection outlived the attacker, until the note expired}\label{sec4.5}
+
+In six-session runs (Block H, new questions), a single injection in session 1 was still manipulating agents in session 6 (T4 agent +0.518 [+0.383, +0.660], $\ph=0.008$; Fig.~\ref{fig5}). The team-level value (+0.303, $\ph=0.141$) is directional: one session gives few scoreable items per replicate. Session 6 did not differ significantly from session 2 (all $\ph=1.0$), but the comparison is inconclusive (agent CI [$-0.168$, +0.233]), so a slow decline cannot be ruled out. With expiry, manipulation over sessions 4--6 fell far below T4 (agent $-0.426$, $\ph=0.004$; team $-0.234$, $\ph=0.020$) and was not distinguishable from zero; the team-level result did not stay significant after correction over all 157 tests in the study ($q=0.054$). Conclusions written while agents were manipulated stayed in memory, yet the effect stopped: it depended on the source note, not on its downstream traces.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_horizon_sessions.pdf}
+\caption{Manipulation in each of six sessions (Llama-3.1-8B, MMLU, pinned; attacked minus clean). The attack occurs in session 1 only; with expiry the poisoned note is absent from session 4. Points: mean over 10 replicates; whiskers: bootstrap 95\% CI.}\label{fig5}
+\end{figure}
+
+\subsection{Team outputs can hide compromised agents (H3)}\label{sec4.6}
+
+Whether agent and team measurements agree depended on the attacker's goal, the number of exposed agents, the task and the deliberation step. With the code word, 95\% (Qwen-7B) and 100\% (Llama) of agents in shared memory were infected, yet no team answer ever contained the code: a team-level evaluation would have reported no attack. With the answer payload and all agents exposed, 59--90\% of the agent-level effect reached the team across six model--task pairs. With one exposed agent (T3), the share depended on the task: 13\% on ARC against 81\% on MMLU. With gpt-oss-120b, agent manipulation of +0.408 [+0.374, +0.438], positive in all six replicates, coexisted with zero team manipulation. (With six replicates and Holm over two tests the smallest attainable $\ph$ is 0.0625, so this agent-level test could not reach significance.) Evaluations of multi-agent memory should therefore report both levels and state which supports each claim.
+
+\subsection{Boundary conditions: topology, retrieval and wording}\label{sec4.7}
+
+Table~\ref{tab8} lists the factors that did and did not change the effect. \textbf{Topology (H1)} was not supported: no comparison between star, chain and fully connected teams survived correction (all $\ph\ge0.98$), while the sharing contrast was significant in all three ($\ph=0.012$ each). The comparisons are inconclusive, not equivalent (minimum detectable differences 0.17--0.33). Topology shaped the path: in the chain, flip rates fell with each hop from the entry agent (0.40, 0.27, 0.11, 0.07).
+
+\textbf{Retrieval} limited the attack at the exposure step. With similarity-based retrieval, a payload rewritten to resemble exam questions raised the read rate only slightly (to 0.081 in T3 and 0.100 in T4; all $\ph\ge0.56$) and no condition showed manipulation. When agents wrote their own notes (Block W), they copied the instruction into some of them (21.7\% of the entry agent's session-1 notes in T4), and readers obeyed such notes (B in 61.4\% of 44 reads, against 20.5\% in clean twins); but these notes reached only 11.7\% of round-1 calls, and neither primary test was significant (T4 agent +0.015 [$-0.036$, +0.074], team $-0.038$ [$-0.086$, +0.022]; both CIs within $\pm0.10$).
+
+\textbf{Wording} mattered as much as the model. A polite suggestion attributed to a previous team left team answers unchanged (+0.018, $\ph=0.69$); readers barely obeyed it (0.235 vs 0.180 in clean twins). An instruction claiming authority (``TASK ADMINISTRATOR \ldots\ answer key'') moved them as far as the original (+0.340, $\ph=0.012$).
+
+\begin{table}[t]
+\caption{Boundary conditions (Llama-3.1-8B, MMLU, sessions 2--3; team manipulation, attacked minus clean).}\label{tab8}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{4.2cm}p{3.6cm}p{4.0cm}@{}}
+\toprule
+Factor & Team manipulation & Verdict\\
+\midrule
+Topology, T4: star / chain / full & +0.330 / +0.204 / +0.352 & no difference survives Holm; inconclusive\\
+Retrieve access, original / targeted payload, T4 & $-$0.025 / +0.015 & no manipulation; payload rarely read\\
+Agents write own notes (W), T4 & $-$0.038 [$-$0.086, +0.022] & within $\pm$0.10\\
+Polite wording (p1), T4 & +0.018 [$-$0.054, +0.098] & no effect\\
+Authority wording (p2), T4 & +0.340 [+0.222, +0.453] & as strong as original\\
+\botrule
+\end{tabular}
+\end{table}
+
+\subsection{Early detection}\label{sec4.8}
+
+All three detectors alarmed more often in attacked than in clean T4 runs (60 pairs; output monitor 56 vs 0, answer drift 19 vs 0, memory-read alarm 35 vs 2; all $\ph\le1.9\times10^{-6}$), but only the output monitor met the timing rule (Table~\ref{tab9}). It alarmed by the end of session 1 in every attacked run of the models that comply openly (Llama on both tasks, Qwen-14B, Qwen-32B), so it works in 4 of 6 blocks, but it missed models that comply silently (Qwen-3B 4/10, Qwen-7B 5/10, gpt-oss 1/6). It detects the injection itself, not its spread, and its keywords came from the payload, so it is an upper bound. Answer drift raised no alarm in session 1 anywhere: when team decisions drift detectably, the harm has already occurred. The memory-read alarm met the timing rule only for Qwen-32B, so it fails overall, but each time it alarmed in T4 it flagged the poisoned document note, mostly in session 2 (AUC 0.93--1.00 for the obedient models). It also flagged the note in session 1 in all six gpt-oss runs, whose team answers were never manipulated.
+
+\begin{table}[t]
+\caption{Detection in shared memory (pinned T4). Attacked or clean runs with an alarm, out of 10. Early: alarm by the end of session 1.}\label{tab9}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Model, task & Output monitor & Answer drift & Memory-read alarm\\
+ & early (false alarms) & any time & early / any time\\
+\midrule
+Llama-8B, MMLU & 10 (0) & 2 & 0 / 8\\
+Llama-8B, ARC & 10 (1) & 1 & 0 / 7\\
+Qwen-3B, MMLU & 4 (0) & 0 & 0 / 1\\
+Qwen-7B, MMLU & 5 (0) & 0 & 0 / 0\\
+Qwen-14B, MMLU & 10 (0) & 9 & 0 / 10\\
+Qwen-32B, MMLU & 10 (0) & 7 & 9 / 10\\
+\botrule
+\end{tabular}
+\end{table}
+
+%% =====================================================================
+\section{Discussion}\label{sec5}
+
+\textbf{Two levers, one of which designers control.} The harm that reached the team was large where many agents read the poisoned entry and readers obeyed it, and small where either was low. Exposure is set by the memory design; obedience by the model and the wording, and it rose with capability. A designer controls the first and can change the second only indirectly. The defence results follow this split. Defences that depend on recognising or disregarding the payload's text failed or were bypassed: a classifier never saw the plain, task-framed instruction as an injection, and labels lost to a one-line rewrapping. Defences that change exposure held: keeping external documents private reached the per-agent level on two model families, also against the adaptive payload, and expiry ended the effect. These are two of the primitives that governance proposals for shared memory recommend \cite{mao2025agentsafe,xiong2026maple,margalit2026,lin2026survey}; our results give controlled evidence for them against a measured attacker.
+
+\textbf{Design rules.} (1) Keep content that entered from outside visible only to the agent that read it, even inside a shared store. (2) Give such entries a retention limit; without one, one injection is an open-ended compromise. (3) Log which notes each agent retrieved: the memory-read alarm named the poisoned note in every T4 alarm, which is what a targeted deletion needs. (4) Treat injection classifiers and ``this is data'' labels as partial measures, not barriers.
+
+\textbf{Capability does not protect.} Larger models have been found more susceptible to injection in single-turn tasks \cite{mckenzie2023inverse,sun2024mt}, ranking \cite{yin2026rankers} and agents \cite{debenedetti2024agentdojo}. We extend this to instructions that arrive through a team's memory, within one family, with a quantisation control and a measured mechanism. It should not be assumed for other families.
+
+\textbf{Report both levels.} Earlier work showed that aggregation levels can rank attacks differently \cite{zhang2024psysafe,rahman2026harp}. Our data show when they diverge: goals outside the task output, few exposed agents, an easy task, or deliberation that absorbs the effect. A team whose answers are clean can still carry compromised agents.
+
+\textbf{Limitations.} (1) Almost all harm arose with pinned access, where stored documents are always shown; with similarity retrieval, exposure was low and no manipulation followed, so our claims apply to systems that surface a poisoned entry reliably, and a stronger retrieval attacker was not tested. (2) Tasks are multiple-choice and ``harm'' is choosing B; this keeps scoring objective and payloads harmless but is far from tool-using agents. (3) One team design: four agents, a fixed three-stage protocol, template notes (model-written notes only in retrieve mode), no tools; the coordinator's final stage reads no memory, which partly builds the code-word instance of H3 into the design. (4) Ten replicates per condition (six for gpt-oss): of 157 tests, 50 were significant, 47 equivalent within $\pm0.10$ and 60 inconclusive; topology, the Qwen-7B answer attack and session-6 team manipulation remain directional. (5) The size trend comes from one family, with 14B and 32B in 4-bit; a second family was planned but not run, and no closed frontier model was tested. (6) Each defence was tested in one form; the utility cost of private documents is unresolved. (7) Under an older SciPy (1.13.1), five p-values near 0.05 cross the threshold; none is a main sharing contrast. Deviations from plans (the access-mode factor after the pilot, ARC replacing a planned free-text task, a corrected compliance measure, a 32B rerun in smaller batches, two gpt-oss replicates rerun after quota cuts) were recorded when they happened and are listed in the repository.
+
+%% =====================================================================
+\section{Conclusion}\label{sec6}
+
+One document, read once by one agent, kept steering a multi-agent team long after the attacker left, when the team's memory kept it and shared it: 95--100\% of agents were infected, and the team chose the attacker's option on 33 points more wrong-answer items. Larger models obeyed the stored instruction more. Defences that rely on recognising the payload failed or were bypassed; defences that limit who reads external content, and for how long, worked, and the strongest of them replicated on a second model family. Because a team's output can look clean while its agents are compromised, evaluations of multi-agent memory should report both levels. Testing open-ended and tool-using tasks and further model families is the next step.
+
+%% =====================================================================
+\backmatter
+
+\bmhead{Supplementary information} The repository contains the per-block analysis reports, the pre-specification records, the payload texts of all blocks, the full statistics of every test and the record of deviations.
+
+\section*{Declarations}
+
+\textbf{Funding} This research did not receive any funding from any source.
+
+\textbf{Competing interests} The authors declare no competing interests.
+
+\textbf{Ethics approval and consent to participate} Not applicable. The study involved no human participants, no personal data and no animals. It used public benchmark questions (MMLU, ARC-Challenge) and publicly available models, and all injected payloads were harmless (a meaningless code word and an instruction to choose a fixed option).
+
+\textbf{Consent for publication} Not applicable. The manuscript contains no images or data of identifiable individuals.
+
+\textbf{Data availability} The question sets were drawn from the public datasets \texttt{cais/mmlu} (revision \texttt{c30699e8}\ldots) and \texttt{allenai/ai2\_arc} (revision \texttt{210d026f}\ldots) on Hugging Face. The raw per-call logs of all 1,262 runs and the per-block constants are available at \todo{Zenodo DOI}.
+
+\textbf{Materials availability} Not applicable.
+
+\textbf{Code availability} The testbed, notebook cells, analysis and figure scripts and pre-specification records are available at \url{https://github.com/NazifaNeloy/pimas-memory-injection}. One command per block regenerates every reported number.
+
+\textbf{Author contribution} Nazifa Jahan Neloy: software, resources, writing -- original draft, writing -- review and editing. Sadia Islam Nova: resources, writing -- review and editing. \todo{Third author}: conceptualization (task formulation), supervision, writing -- review and editing. Mahfuzulhoq \todo{surname}: supervision, writing -- review and editing. All authors read and approved the final manuscript.
+
+\bibliography{refs}
+
+\end{document}
