@@ -25,4 +25,20 @@
 
 **Hash check fixed (23 Dec 2026, ~14:35 UTC; no hash changed).** The note lines added to `HASHES.txt` for R73 and the amendment broke `tests/test_frozen.py`, which could not read them. The test now skips lines starting with `#`, and each file must match its last recorded hash, so the original cell hash (`f68e0e38…`) stays as history above the amended one. The trailing word "(amended)" was moved off the hash line (it is in the note above it). Any change not recorded in `HASHES.txt` still fails the test. Full suite: 104 passed.
 
+**Version 4 (13B) done (23 Dec 2026).** Pushed 12:03 UTC, COMPLETE at about 18:03 UTC (about 6 h). Downloaded into an empty folder and copied to `data/raw/O_olmo13b/` (5 chunk files, `constants.json`, calibration file).
+- The testbed SHA matches (5d3894e5…); the model revision is 3a5c85ba…, as planned; 4-bit NF4 with bitsandbytes 0.51.0; `token_budget=6000`, `max_batch=16`.
+- Pilot calibration: clean 14.3% B, accuracy 59.5%; d1 97.6% B (passes the 50% rule); 100% parsed.
+- `analyze_R73.py --check`: runs 40 of 40, calls 6,480 of 6,480, unparsed 31 (0.5%), token limit hit 35, marker in clean runs 0.
+- No outcome was looked at.
+
+**Version 5 = 32B part 1 (`O_olmo32b_1`, reps 0–3), pushed 23 Dec 2026, 18:05 UTC.** The notebook cell is identical to `kaggle_cells/cell_19_main_v17.py` except for the `BLOCK` line (checked by diff).
+
+**32B part 2 (`O_olmo32b_2`, reps 4–6) on a second Kaggle account (23 Dec 2026, 18:08 UTC).** To finish within the GPU quota, the author added the second author's Kaggle account (sadiaislamnova). Part 2 was pushed there as notebook `sadiaislamnova/o-olmo2-size`, version 1, while part 1 runs on `nazifaneloy/o-olmo2-size`.
+- The notebook is identical to the part-1 notebook except for the `BLOCK` line (checked by diff).
+- The parts share no replicates, so running them at the same time changes nothing in the design.
+- **Recorded deviation (operational):** a different account means a possibly different machine and different pip-installed versions. `constants.json` and `env_report.json` of each part are compared before the merge (testbed SHA, model revision, bitsandbytes and transformers versions), and any difference is reported. No test or decision rule changes.
+
+**Plan for part 3 (author, 23 Dec 2026):** `O_olmo32b_3` (reps 7–9) runs on the second account after part 2 finishes, to keep the first account's GPU quota free.
+- **Part 3 queued automatically (19:55 UTC, 23 Dec 2026):** both 32B parts left the Kaggle queue and were running at 19:50. Part 3 (`O_olmo32b_3`, reps 7–9) is prepared on the second account; its notebook differs from part 2 only in the `BLOCK` line (diff checked). A script waits for part 2 to finish, saves its output first, and only then pushes part 3. If part 2 ends in an error or no output is saved, part 3 is not pushed.
+
 Between versions, only `analysis/analyze_R73.py --check` is run (technical counts, no outcome).

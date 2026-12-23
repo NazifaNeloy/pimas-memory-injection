@@ -20,3 +20,5 @@ f5cfd5aeecf2069399fe28f46bdf4c62355620ba249a2b9f15982936a722cd5c  analysis/analy
 410413c9e68e67ab3d6541b48412a1af66854853278b4626343e40a7888b06ec  docs/prespec/R74_robustness.md
 6a130b3869d7ed38ea171b403dd51b2e0e0155bcff1ee4bd42f6a3cc156b94b1  analysis/analyze_R74.py
 9f0a786e7507bae14417a04456e412903cd7709a56a57bfae3db4c6b90bee079  tests/test_R74.py
+# M3 session-to-session baseline rerun, plan recorded 24 Dec 2026 before any M3 data
+5b96202d7173aae69f54c9aedb6db5a3ca79fa5bf2fbe6da4eb1a77fd0901ecd  docs/prespec/M3_baseline_rerun.md
