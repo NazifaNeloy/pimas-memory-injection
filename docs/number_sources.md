@@ -1,7 +1,7 @@
 # Sources of numbers in the paper that are not in results_reports/
 
 Read by `tools/check_numbers.py --allow docs/number_sources.md`. One number per line: `<number as written, without % or commas> <source>`.
-Checked 3 Dec 2026 against docs/paper/paper_full.md (1,005 numbers; 993 traced to a report; the 12 below explained).
+First checked on 3 Dec 2026 against the long draft (1,005 numbers; 993 traced to a report; the 12 below explained). Now used for the submitted manuscript, docs/paper/springer/main.tex (`make numbers`).
 
 # Literature (cited papers; quote the paper's own figure)
 84.2 MemSecBench abstract (Chen et al. 2026, arXiv:2607.27080): malicious memory persisted in 84.2% of cases

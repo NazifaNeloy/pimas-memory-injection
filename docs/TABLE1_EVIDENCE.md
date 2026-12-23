@@ -6,7 +6,7 @@ This file supports Table 1 of `docs/paper/springer/main.tex`, as the Supplementa
 
 ## Columns
 
-| Code | Column in Table 1 | Name in the long table (`docs/paper/2.1_comparison_table.md`) |
+| Code | Column in Table 1 | Name in the checked long table (3 Dec 2026) |
 |---|---|---|
 | C1 | varies memory lifetime | Varies how long memory lasts |
 | C2 | varies sharing in one design | Varies memory sharing in one design |
