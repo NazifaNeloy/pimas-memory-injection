@@ -44,6 +44,8 @@ JOBS.update({
     "W_report": ("analyze_W.py", []),
     "M2_report": ("analyze_M2.py", []),
     "inventory": ("inventory.py", []),
+    "calibration_report": ("calibration_report.py", []),
+    "R74_robustness_report": ("analyze_R74.py", []),
     "R69/exposure_obedience_report": ("analyze_exposure_obedience.py", ["@", *R69]),
     "R69/power_fdr_report": ("analyze_power_fdr.py", ["@"]),
 })

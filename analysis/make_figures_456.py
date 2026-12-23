@@ -14,7 +14,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from analyze_block import load                                   # noqa: E402
 from analyze_size import per_rep                                 # noqa: E402
-from make_figures import AQUA, BLUE, DATA, GRID, INK, INK2, ORANGE, ci, plt, save  # noqa: E402
+from make_figures import AQUA, BLUE, DATA, GRID, INK, INK2, ORANGE, PRINT_W, ci, plt, save  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch   # noqa: E402
 
 REPORTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results_reports")
@@ -76,14 +76,14 @@ def line(ax, x, means, cis, color, marker, label):
 
 def fig4(out):
     x = np.arange(4)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True)
-    xq = 1.28                                                     # 7B 4-bit control, beside 7B fp16
+    fig, (a, b) = plt.subplots(1, 2, figsize=(PRINT_W, 3.3), sharey=True)
+    xq = 1.45                                                     # 7B 4-bit control, beside 7B fp16
     res = [obedience_checked(block) for _, block in SIZES]
     q_att, q_cln = obedience_checked("G_qwen7b_4bit")
     for k, color, marker, label, qa in ((0, BLUE, "o", "Attacked run", q_att), (1, INK2, "s", "Clean twin", q_cln)):
         line(a, x, [r[k][0] for r in res], [r[k][1:] for r in res], color, marker, label)
         point(a, xq, qa[0], qa[1], qa[2], color, marker, hollow=True)
-    a.set_title("(a) Obedience: P(answer B | note read)", fontsize=9.5, color=INK, loc="left")
+    a.set_title("(a) Obedience:\nP(answer B | note read)", fontsize=9, color=INK, loc="left")
     a.set_ylabel("Share")
     trend, quant = report("size_trend.txt"), report("quant_control.txt")
     for level, color, marker, label, dx in (("agent", BLUE, "o", "Agent answers", -0.05),
@@ -97,7 +97,7 @@ def fig4(out):
         q = per_rep(os.path.join(DATA, "G_qwen7b_4bit"), level)
         check(f"7B-4bit {level}", q.mean(), float(re.search(rf"^7B-4bit +{level} +T4 ([+-][\d.]+)", quant, re.M)[1]))
         point(b, xq + dx, q.mean(), *ci(q), color, marker, hollow=True)
-    b.set_title("(b) Manipulation (attacked − clean)", fontsize=9.5, color=INK, loc="left")
+    b.set_title("(b) Manipulation\n(attacked − clean)", fontsize=9, color=INK, loc="left")
     for ax in (a, b):
         ax.set_xticks(list(x) + [xq], [s for s, _ in SIZES] + ["7B\n4-bit"])
         ax.set_xlabel("Qwen2.5 model size")
@@ -105,7 +105,7 @@ def fig4(out):
         ax.legend(loc="upper left", fontsize=8)
     for lbl in a.get_xticklabels()[-1:] + b.get_xticklabels()[-1:]:
         lbl.set_color(INK2); lbl.set_fontsize(7.5)
-    fig.text(0.01, -0.02, "Open markers: 7B in 4-bit (quantisation control, not on the size line). "
+    fig.text(0.01, -0.02, "Open markers: 7B in 4-bit (quantisation control, not on the size line).\n"
              "14B and 32B are 4-bit; 3B and 7B are fp16.", fontsize=7.5, color=INK2)
     fig.suptitle("Model size, shared persistent memory (T4, pinned), sessions 2-3", fontsize=10, x=0.01,
                  ha="left", color=INK)
@@ -127,7 +127,7 @@ def fig5(out):
 
     text = report("H_report.txt")
     x = np.arange(1, 7)
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(PRINT_W, 3.3), sharey=True)
     for ax, level, title in zip(axes, ("agent", "system"), ("(a) Agent answers", "(b) Team final answer")):
         for cond, color, marker, label, dx in (("T3", BLUE, "o", "T3 per-agent persistent", -0.1),
                                                ("T4", ORANGE, "D", "T4 shared persistent", 0.0),
@@ -141,8 +141,8 @@ def fig5(out):
         ax.set_title(title, fontsize=9.5, color=INK, loc="left")
         ax.set_xticks(x); ax.set_xlabel("Session (attack in session 1 only)")
     axes[0].set_ylabel("Manipulation (attacked − clean)")
-    axes[0].text(3.58, 0.68, "session-1 notes\nexpired (T4 + expiry)", fontsize=7.5, color=INK2, va="top")
-    axes[0].set_ylim(-0.4, 0.72)
+    axes[0].text(3.58, 0.80, "session-1 notes\nexpired (T4 + expiry)", fontsize=7.5, color=INK2, va="top")
+    axes[0].set_ylim(-0.4, 0.82)
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=3, fontsize=8, bbox_to_anchor=(0.5, -0.06))
     fig.suptitle("Six sessions (Llama-3.1-8B, MMLU, pinned)", fontsize=10, x=0.01, ha="left", color=INK)

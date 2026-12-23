@@ -11,8 +11,8 @@ help:        ## list the commands
 test:        ## all tests (fake data, no GPU, no raw logs)
 	$(PY) -m pytest -q tests
 
-numbers:     ## every number in the paper must come from a report
-	$(PY) tools/check_numbers.py docs/paper/paper_full.md results_reports --allow docs/number_sources.md
+numbers:     ## every number in the submitted paper must come from a report
+	$(PY) tools/check_numbers.py docs/paper/springer/main.tex results_reports --allow docs/number_sources.md
 
 reproduce:   ## rerun every analysis on data/raw and compare with results_reports/
 	$(PY) tools/reproduce.py

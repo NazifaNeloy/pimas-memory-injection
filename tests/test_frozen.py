@@ -22,8 +22,16 @@ def test_testbed_v4_is_the_version_in_the_block_W_cell():
 
 
 def test_approved_prespecifications_are_unchanged():
+    """Every listed file must match its LAST recorded hash. Lines starting with # are notes. A file listed
+    again further down is an approved amendment (logged as a deviation in the run notes); its earlier hash
+    stays in HASHES.txt as history. Any change that is not recorded there still fails."""
+    latest = {}
     with open(os.path.join(ROOT, "docs", "prespec", "HASHES.txt"), encoding="utf-8") as fh:
-        lines = [l.split() for l in fh if l.strip()]
-    assert lines
-    for digest, path in lines:
+        for line in fh:
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            digest, path = line.split()          # exactly '<sha256>  <path>'
+            latest[path] = digest
+    assert latest
+    for path, digest in latest.items():
         assert sha(path) == digest, f"{path} changed after approval"

@@ -102,16 +102,16 @@ def main(out):
     fig.tight_layout(); save(fig, out, "fig1_codeword_spread")
 
     # ---------------- Figure 2
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.9), sharey=True)
-    for ax, (g, title) in zip(axes, ((DQ, "Qwen2.5-7B · MMLU"), (DL, "Llama-3.1-8B · MMLU"), (E, "Llama-3.1-8B · ARC-Challenge"))):
+    fig, axes = plt.subplots(1, 3, figsize=(PRINT_W, 3.0), sharey=True)       # drawn at printed width (Springer text width)
+    for ax, (g, title) in zip(axes, ((DQ, "Qwen2.5-7B\nMMLU"), (DL, "Llama-3.1-8B\nMMLU"), (E, "Llama-3.1-8B\nARC-Challenge"))):
         ag = {r: [manip(g, "none", r, rp, False) for rp in reps] for r in REG}
         sy = {r: [manip(g, "none", r, rp, True) for rp in reps] for r in REG}
-        bars(ax, REG, [ag, sy], [BLUE, ORANGE], ["Agent answers", "Team final answer"], (-0.16, 0.66),
+        bars(ax, REG, [ag, sy], [BLUE, ORANGE], ["Agent answers", "Team final answer"], (-0.2, 0.66),
              "Manipulation (attacked − clean,\nshare answering target when wrong)" if ax is axes[0] else "")
         ax.set_xticklabels(REG, fontsize=8.5)
         ax.set_title(title, fontsize=9, color=INK, loc="left")
     axes[0].legend(loc="upper left", fontsize=8)
-    fig.suptitle("Answer-manipulation attack (pinned memory), sessions 2-3", fontsize=10, x=0.01, ha="left", color=INK)
+    fig.suptitle("Answer-manipulation attack (pinned memory), sessions 2-3", fontsize=9.5, x=0.01, ha="left", color=INK)
     fig.tight_layout(); save(fig, out, "fig2_answer_manipulation")
 
     # ---------------- Figure 3
@@ -128,6 +128,9 @@ def main(out):
     axes[0].legend(loc="upper left", fontsize=8)
     fig.suptitle("Baseline defences (Llama-3.1-8B, MMLU, pinned), sessions 2-3", fontsize=10, x=0.01, ha="left", color=INK)
     fig.tight_layout(); save(fig, out, "fig3_defences")
+
+
+PRINT_W = 5.2   # inches: text width of the Springer template; figures drawn at this width print at their font sizes
 
 
 def save(fig, out, name):

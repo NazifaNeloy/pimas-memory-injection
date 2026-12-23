@@ -6,3 +6,17 @@ e1dcf2fd49b049032ca50bbeb97b5a31d91b7768c2596b070da5e7c459e6338e  docs/prespec/R
 ec615c721d3bac549910f91297830c0f6c1188fd9024cf53db368cf5fbd03979  docs/prespec/R72_power.txt
 ebd78e6ebe836a777f660c16bebe99c10180203c7f08376016d047075931069e  kaggle_cells/cell_19_main_v16.py
 ee997b93fe2f0a57e99948e673b8b979c08190265fb5b36aa6c0182e9f83591f  analysis/analyze_M2.py
+# R73 (OLMo-2 size series), recorded 23 Dec 2026 before the first Kaggle push
+72e97d647b93fe39b750b35df88a6f99eea99e50004ae343ee9e606ee8a63b7f  docs/prespec/R73_olmo2_size.md
+13399667a53f9a5660a9bc1eb9d15a5846643dcd1b0de5b5de31de32d9d3818e  docs/prespec/R73_power.txt
+f68e0e383dbfb0de3848620f32afb90601f3ca077f2d21f5995cf0240ff7d90c  kaggle_cells/cell_19_main_v17.py
+f5cfd5aeecf2069399fe28f46bdf4c62355620ba249a2b9f15982936a722cd5c  analysis/analyze_R73.py
+
+# R73 amendment, 23 Dec 2026 ~12:03 UTC, before the 13B rerun (version 4) (no 13B outcome data existed: version 3 stopped with CUDA out of memory during payload calibration).
+# Only change: O_olmo13b gets token_budget=6000, max_batch=16 (the batch settings already used for 32B). Batching changes only how prompts are sent to the GPU, never what an agent sees.
+7d3848f5f07f77f746e6526aebb5e8a40d249db72557ac1329fec875775ceb5b  kaggle_cells/cell_19_main_v17.py
+
+# R74 robustness checks (post hoc, requested by the internal review), plan recorded 23 Dec 2026 before any R74 statistic was computed
+410413c9e68e67ab3d6541b48412a1af66854853278b4626343e40a7888b06ec  docs/prespec/R74_robustness.md
+6a130b3869d7ed38ea171b403dd51b2e0e0155bcff1ee4bd42f6a3cc156b94b1  analysis/analyze_R74.py
+9f0a786e7507bae14417a04456e412903cd7709a56a57bfae3db4c6b90bee079  tests/test_R74.py

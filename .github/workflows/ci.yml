@@ -1,16 +1,38 @@
 name: tests
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:          # adds a "Run workflow" button on the Actions page
+
 permissions:
   contents: read
+
+concurrency:                  # a newer push cancels the older run of the same branch
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  test:                       # all tests on fake data, plus the frozen-testbed and pre-specification hash checks
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
+          python-version: "3.13.18"   # exact analysis version, see requirements.txt
+          cache: pip
       - run: pip install -r requirements.txt
-      - run: make test PY=python          # includes the frozen-testbed and pre-specification hash checks
+      - run: make test PY=python
+
+  numbers:                    # every number in the submitted paper must come from a saved report
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13.18"
       - run: make numbers PY=python
-        if: ${{ hashFiles('docs/paper/paper_full.md') != '' }}
+
+# `make reproduce` is not run here: it needs the raw logs, which are not in the repository.

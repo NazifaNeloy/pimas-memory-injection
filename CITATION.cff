@@ -10,3 +10,7 @@ authors:
     affiliation: "Chittagong University of Engineering & Technology (CUET), Bangladesh"
 license: MIT
 repository-code: "https://github.com/NazifaNeloy/pimas-memory-injection"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25574731"
+    description: "Raw experiment logs (Zenodo dataset, CC BY-SA 4.0)"

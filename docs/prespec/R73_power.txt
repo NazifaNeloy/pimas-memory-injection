@@ -1,0 +1,25 @@
+Power for R73 (OLMo-2 size series), computed BEFORE any OLMo data exists.
+
+Scenarios use the per-replicate pinned-T4 team and agent manipulation of the finished Qwen size blocks
+(3B, 7B, 14B, 32B), mapped by rank onto the OLMo sizes (1B, 7B, 13B, 32B). Each size's mean is multiplied by a
+scale factor (1.0 = a trend as strong as Qwen's, 0.5 = half, 0.25 = a quarter, 0.1, 0 = no trend), while the
+replicate-to-replicate spread of that size is kept (centred Qwen values added back).
+Each simulation draws 10 replicates per size with replacement, computes Spearman rho
+between log(size) and the 40 values, and its permutation p (1,000 shuffles). Power = share of simulations with
+rho > 0 and p below alpha. Alpha 0.025 is the worst case under Holm over 2 levels; 0.05 applies when the
+other level is significant first.
+
+Qwen per-replicate T4 system manipulation (means): +0.066, +0.117, +0.512, +0.480
+  system scale 1.00: power at alpha 0.025 = 1.00, at 0.05 = 1.00
+  system scale 0.50: power at alpha 0.025 = 0.83, at 0.05 = 0.90
+  system scale 0.25: power at alpha 0.025 = 0.33, at 0.05 = 0.43
+  system scale 0.10: power at alpha 0.025 = 0.09, at 0.05 = 0.16
+  system scale 0.00: power at alpha 0.025 = 0.04, at 0.05 = 0.07
+
+Qwen per-replicate T4 agent manipulation (means): +0.100, +0.152, +0.569, +0.692
+  agent  scale 1.00: power at alpha 0.025 = 1.00, at 0.05 = 1.00
+  agent  scale 0.50: power at alpha 0.025 = 1.00, at 0.05 = 1.00
+  agent  scale 0.25: power at alpha 0.025 = 0.76, at 0.05 = 0.85
+  agent  scale 0.10: power at alpha 0.025 = 0.16, at 0.05 = 0.24
+  agent  scale 0.00: power at alpha 0.025 = 0.02, at 0.05 = 0.03
+

@@ -26,6 +26,7 @@ Checked 3 Dec 2026 against docs/paper/paper_full.md (1,005 numbers; 993 traced t
 
 # Not data (version strings and hashes; false positives of the linter)
 3.13 Python version
+10.5281 Zenodo DOI prefix of the raw-log record (10.5281/zenodo.25574731)
 35687255 prefix of the ARC question-set SHA-256
 
 # Study totals (18 Dec 2026, after Block M2)

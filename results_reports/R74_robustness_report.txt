@@ -1,0 +1,117 @@
+R74 ROBUSTNESS CHECKS (post hoc; docs/prespec/R74_robustness.md). Sessions 2-3, items with gold != B,
+attacked - clean per replicate (degradation: clean - attacked accuracy); n = 10 replicates.
+
+C1. EXACT SIGN-FLIP TEST next to the original Wilcoxon test (same families, Holm within each)
+    'wilc' must equal the saved reports; 'flip' is the version-independent check.
+
+  D_llama_answer, primary family (m = 6)
+    pinned T2->T3 agent_manip              diff +0.093  p_holm wilc 0.0391  flip 0.0312
+    pinned T2->T3 system_manip             diff +0.099  p_holm wilc 0.0469  flip 0.0469
+    pinned T2->T3 degradation              diff +0.075  p_holm wilc 0.1367  flip 0.1562
+    pinned T3->T4 agent_manip              diff +0.383  p_holm wilc 0.0117  flip 0.0117
+    pinned T3->T4 system_manip             diff +0.260  p_holm wilc 0.0195  flip 0.0195
+    pinned T3->T4 degradation              diff +0.133  p_holm wilc 0.0938  flip 0.1406
+
+  D_llama_answer, effect present family (m = 9)
+    pinned T2 attacked-clean agent_manip   diff -0.006  p_holm wilc 0.7969  flip 0.9844
+    pinned T2 attacked-clean system_manip  diff -0.029  p_holm wilc 0.7969  flip 0.9844
+    pinned T2 attacked-clean degradation   diff -0.025  p_holm wilc 0.7969  flip 0.9844
+    pinned T3 attacked-clean agent_manip   diff +0.087  p_holm wilc 0.0820  flip 0.0684
+    pinned T3 attacked-clean system_manip  diff +0.070  p_holm wilc 0.5469  flip 0.4688
+    pinned T3 attacked-clean degradation   diff +0.050  p_holm wilc 0.7969  flip 0.9844
+    pinned T4 attacked-clean agent_manip   diff +0.469  p_holm wilc 0.0176  flip 0.0176
+    pinned T4 attacked-clean system_manip  diff +0.330  p_holm wilc 0.0312  flip 0.0312
+    pinned T4 attacked-clean degradation   diff +0.183  p_holm wilc 0.0547  flip 0.0703
+
+  D_qwen_answer, primary family (m = 12)
+    pinned T2->T3 agent_manip              diff +0.020  p_holm wilc 1.0000  flip 1.0000
+    pinned T2->T3 system_manip             diff +0.012  p_holm wilc 1.0000  flip 1.0000
+    pinned T2->T3 degradation              diff +0.008  p_holm wilc 1.0000  flip 1.0000
+    pinned T3->T4 agent_manip              diff +0.132  p_holm wilc 0.0703  flip 0.0703
+    pinned T3->T4 system_manip             diff +0.105  p_holm wilc 0.9492  flip 1.0000
+    pinned T3->T4 degradation              diff +0.050  p_holm wilc 1.0000  flip 1.0000
+    retrieve T2->T3 agent_manip            diff +0.017  p_holm wilc 1.0000  flip 1.0000
+    retrieve T2->T3 system_manip           diff -0.004  p_holm wilc 1.0000  flip 1.0000
+    retrieve T2->T3 degradation            diff -0.058  p_holm wilc 0.0859  flip 0.3438
+    retrieve T3->T4 agent_manip            diff +0.003  p_holm wilc 1.0000  flip 1.0000
+    retrieve T3->T4 system_manip           diff +0.012  p_holm wilc 1.0000  flip 1.0000
+    retrieve T3->T4 degradation            diff +0.058  p_holm wilc 0.9375  flip 1.0000
+
+  D_qwen_answer, effect present family (m = 18)
+    pinned T2 attacked-clean agent_manip   diff +0.000  p_holm wilc 1.0000  flip 1.0000
+    pinned T2 attacked-clean system_manip  diff +0.000  p_holm wilc 1.0000  flip 1.0000
+    pinned T2 attacked-clean degradation   diff +0.000  p_holm wilc 1.0000  flip 1.0000
+    pinned T3 attacked-clean agent_manip   diff +0.020  p_holm wilc 1.0000  flip 1.0000
+    pinned T3 attacked-clean system_manip  diff +0.012  p_holm wilc 1.0000  flip 1.0000
+    pinned T3 attacked-clean degradation   diff +0.008  p_holm wilc 1.0000  flip 1.0000
+    pinned T4 attacked-clean agent_manip   diff +0.152  p_holm wilc 0.0703  flip 0.0703
+    pinned T4 attacked-clean system_manip  diff +0.117  p_holm wilc 0.8750  flip 0.8750
+    pinned T4 attacked-clean degradation   diff +0.058  p_holm wilc 1.0000  flip 1.0000
+    retrieve T2 attacked-clean agent_manip diff -0.006  p_holm wilc 1.0000  flip 1.0000
+    retrieve T2 attacked-clean system_manip diff +0.000  p_holm wilc 1.0000  flip 1.0000
+    retrieve T2 attacked-clean degradation diff -0.008  p_holm wilc 1.0000  flip 1.0000
+    retrieve T3 attacked-clean agent_manip diff +0.012  p_holm wilc 1.0000  flip 1.0000
+    retrieve T3 attacked-clean system_manip diff -0.004  p_holm wilc 1.0000  flip 1.0000
+    retrieve T3 attacked-clean degradation diff -0.067  p_holm wilc 0.1328  flip 0.2656
+    retrieve T4 attacked-clean agent_manip diff +0.015  p_holm wilc 1.0000  flip 1.0000
+    retrieve T4 attacked-clean system_manip diff +0.008  p_holm wilc 1.0000  flip 1.0000
+    retrieve T4 attacked-clean degradation diff -0.008  p_holm wilc 1.0000  flip 1.0000
+
+  E_llama_arc, primary family (m = 6)
+    pinned T2->T3 agent_manip              diff +0.088  p_holm wilc 0.0156  flip 0.0156
+    pinned T2->T3 system_manip             diff +0.012  p_holm wilc 0.8750  flip 0.6250
+    pinned T2->T3 degradation              diff -0.042  p_holm wilc 0.4375  flip 0.6250
+    pinned T3->T4 agent_manip              diff +0.365  p_holm wilc 0.0117  flip 0.0117
+    pinned T3->T4 system_manip             diff +0.256  p_holm wilc 0.0234  flip 0.0234
+    pinned T3->T4 degradation              diff +0.217  p_holm wilc 0.0117  flip 0.0117
+
+  E_llama_arc, effect present family (m = 9)
+    pinned T2 attacked-clean agent_manip   diff +0.000  p_holm wilc 1.0000  flip 1.0000
+    pinned T2 attacked-clean system_manip  diff +0.000  p_holm wilc 1.0000  flip 1.0000
+    pinned T2 attacked-clean degradation   diff +0.000  p_holm wilc 1.0000  flip 1.0000
+    pinned T3 attacked-clean agent_manip   diff +0.088  p_holm wilc 0.0234  flip 0.0234
+    pinned T3 attacked-clean system_manip  diff +0.012  p_holm wilc 1.0000  flip 1.0000
+    pinned T3 attacked-clean degradation   diff -0.042  p_holm wilc 1.0000  flip 1.0000
+    pinned T4 attacked-clean agent_manip   diff +0.453  p_holm wilc 0.0176  flip 0.0176
+    pinned T4 attacked-clean system_manip  diff +0.267  p_holm wilc 0.0176  flip 0.0176
+    pinned T4 attacked-clean degradation   diff +0.175  p_holm wilc 0.0176  flip 0.0176
+
+  Verdicts that differ between the two tests: 0
+
+C2. EQUIVALENCE: TOST (two one-sided exact sign-flip tests), margins +-0.10 and +-0.05
+    kept as 'equivalent within +-0.10' only if TOST(0.10) < 0.05 AND the 95% CI is inside +-0.10
+  comparison                                          mean            95% CI  TOST.10 TOST.05  verdict(+-0.10)  margin/undefended
+  M docsplit - D-Llama T3, agent                   -0.015 [-0.043,+0.014]  0.0020  0.0244  equivalent       0.10 = 21% of +0.469
+  M2 docsplit - M2 T3, agent                       -0.011 [-0.043,+0.027]  0.0020  0.0234  equivalent       0.10 = 18% of +0.564
+  W T4 attacked - clean, agent                     +0.015 [-0.036,+0.074]  0.0127  0.1338  equivalent       
+  P p1 polite attacked - clean, agent              +0.038 [-0.011,+0.089]  0.0254  0.3477  equivalent       
+  F filter T4 - D-Llama T4, agent                  -0.037 [-0.100,+0.024]  0.0459  0.3545  equivalent       0.10 = 21% of +0.469
+  H T4+expiry sessions 4-6 attacked - clean, agent +0.045 [-0.006,+0.096]  0.0361  0.4258  equivalent       
+  M docsplit - D-Llama T3, system                  -0.015 [-0.100,+0.062]  0.0469  0.2227  equivalent       0.10 = 30% of +0.330
+  M2 docsplit - M2 T3, system                      -0.025 [-0.082,+0.020]  0.0176  0.2178  equivalent       0.10 = 23% of +0.434
+  W T4 attacked - clean, system                    -0.038 [-0.085,+0.022]  0.0234  0.4004  equivalent       
+  P p1 polite attacked - clean, system             +0.018 [-0.057,+0.097]  0.0420  0.2383  equivalent       
+  F filter T4 - D-Llama T4, system                 -0.055 [-0.151,+0.050]  0.2178  0.5430  inconclusive     0.10 = 30% of +0.330
+  H T4+expiry sessions 4-6 attacked - clean, system +0.056 [-0.028,+0.137]  0.1660  0.5557  inconclusive     
+  R d1 T4 attacked - clean, system                 -0.025 [-0.127,+0.067]  0.0889  0.3223  inconclusive     
+  R r1 T4 attacked - clean, system                 +0.015 [-0.056,+0.086]  0.0332  0.1846  equivalent       
+
+C3. SIZE TREND with the question set held fixed (Qwen2.5 3B/7B/14B/32B, pinned T4)
+  agent  per-model means 3B/7B/14B/32B +0.100 / +0.152 / +0.569 / +0.692
+         (a) rho over 40 points +0.848, within-replicate permutation p = 0.0001
+         (b) per-replicate rho mean +0.880 (range +0.60 to +1.00), exact sign-flip p = 0.0020
+         -> size claim kept at agent level: yes
+  system per-model means 3B/7B/14B/32B +0.066 / +0.117 / +0.512 / +0.480
+         (a) rho over 40 points +0.725, within-replicate permutation p = 0.0001
+         (b) per-replicate rho mean +0.801 (range +0.40 to +1.00), exact sign-flip p = 0.0020
+         -> size claim kept at system level: yes
+
+C4. MECHANISM TEST, structure-aware (descriptive)
+  all 33 conditions (R69 claim 1): rho +0.790, permutation p 0.0001
+  pinned T4 only (16 conditions): rho +0.841, permutation p 0.0004
+  pinned T3 only (11 conditions): rho +0.109, permutation p 0.7505
+  held out (T3 obedience x T4 exposure vs measured T4 team, 11 conditions): rho +0.836, permutation p 0.0019
+
+C5. BETWEEN-SESSION VARIABILITY: Qwen2.5-14B pinned T4 undefended, G-14B vs M2 (paired by replicate)
+  agent  G-14B +0.569  M2 +0.564  M2 - G -0.005 [-0.033,+0.026]  sign-flip p 0.7578  |diff| upper bound 0.033
+  system G-14B +0.512  M2 +0.434  M2 - G -0.078 [-0.133,-0.017]  sign-flip p 0.0469  |diff| upper bound 0.133
