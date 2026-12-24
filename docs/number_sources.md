@@ -26,8 +26,8 @@ First checked on 3 Dec 2026 against the long draft (1,005 numbers; 993 traced to
 
 # Not data (version strings and hashes; false positives of the linter)
 3.13 Python version
-10.5281 Zenodo DOI prefix of the raw-log record (10.5281/zenodo.25574731)
+10.5281 Zenodo DOI prefix of the raw-log record (10.5281/zenodo.25574730, concept DOI: resolves to the newest version)
 35687255 prefix of the ARC question-set SHA-256
 
 # Study totals (18 Dec 2026, after Block M2)
-217836 all model calls: 213,516 answer-stage calls in results_reports/inventory.txt (21 blocks, 1,262 runs) + 4,320 note-writing calls of Block W (results_reports/W_report.txt; stored as event rows that inventory.py skips). Counting the note calls was decided by the first author on 16 Dec 2026.
+246996 all model calls: 242,676 answer-stage calls in results_reports/inventory.txt (26 blocks, 1,442 runs; updated 24 Dec 2026 after M3 and the OLMo-2 blocks) + 4,320 note-writing calls of Block W (results_reports/W_report.txt; stored as event rows that inventory.py skips). Counting the note calls was decided by the first author on 16 Dec 2026.

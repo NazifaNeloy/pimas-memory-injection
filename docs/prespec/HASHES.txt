@@ -22,3 +22,8 @@ f5cfd5aeecf2069399fe28f46bdf4c62355620ba249a2b9f15982936a722cd5c  analysis/analy
 9f0a786e7507bae14417a04456e412903cd7709a56a57bfae3db4c6b90bee079  tests/test_R74.py
 # M3 session-to-session baseline rerun, plan recorded 24 Dec 2026 before any M3 data
 5b96202d7173aae69f54c9aedb6db5a3ca79fa5bf2fbe6da4eb1a77fd0901ecd  docs/prespec/M3_baseline_rerun.md
+# R75 mixed-effects logistic regression (Stage 2 secondary analysis), plan recorded 24 Dec 2026 before any model was fitted
+67efbaca07f9317e373709b90b6803dbc8f940b6144fdb35c0a065bf52efaeb7  docs/prespec/R75_mixed_effects.md
+# M3 analysis script and its fake-data test, written 2026-12-24 02:31 UTC while the M3 Kaggle run was in progress, before any M3 data was downloaded
+604c87d5edca2264e946f0123e61f852070ea8194dcc0a451161c30fbe9477d0  analysis/analyze_M3.py
+2690da64133dbdbf8e125bde611945ded5b6ae4075f23fce1ce4c16b4e0a488b  tests/test_analysis_M3.py

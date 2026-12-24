@@ -1,6 +1,6 @@
 # Raw logs
 
-The raw logs are not in this repository. They are archived on Zenodo: https://doi.org/10.5281/zenodo.25574731
+The raw logs are not in this repository. They are archived on Zenodo: https://doi.org/10.5281/zenodo.25574730
 
 The Zenodo record has one zip per block. Unzip every zip inside `data/raw/`, so that each block has its own folder (`data/raw/<BLOCK>/...`). Then run `make reproduce` from the main folder. `FILES_SHA256.txt` in the record (`data/SHA256SUMS` here) gives the SHA-256 of every file: `cd data/raw && shasum -a 256 -c FILES_SHA256.txt`.
 
@@ -8,7 +8,7 @@ The code that made the logs and the scripts that rebuild every reported number a
 
 ## Blocks
 
-The record holds 21 blocks with 1,262 runs and 213,516 answer calls, plus the pilot `D_pilot` (`results_reports/inventory.txt`). Block W also holds 4,320 note-writing calls (`results_reports/W_report.txt`). Every attacked run has a clean twin with the same questions.
+The record holds 26 blocks with 1,442 runs and 242,676 answer calls, plus the pilot `D_pilot` (`results_reports/inventory.txt`). Block W also holds 4,320 note-writing calls (`results_reports/W_report.txt`). Every attacked run has a clean twin with the same questions.
 
 | Folder | Model | What the block tests | Runs | Answer calls |
 |---|---|---|---|---|
@@ -31,6 +31,8 @@ The record holds 21 blocks with 1,262 runs and 213,516 answer calls, plus the pi
 | `W_llama_notes` | Llama-3.1-8B-Instruct | agents write their own notes; retrieved notes | 60 | 9,720 |
 | `H` | Llama-3.1-8B-Instruct | six sessions, and notes that expire; T3, T4 | 60 | 19,440 |
 | `L_groq` | gpt-oss-120b (Groq API) | T4, pinned notes, two sessions | 12 | 1,296 |
+| `O_olmo1b`, `O_olmo7b`, `O_olmo13b`, `O_olmo32b` | OLMo-2-Instruct 1B, 7B, 13B, 32B (13B and 32B in 4-bit) | model size in a second family; T3, T4 | 40 each | 6,480 each |
+| `M3_llama_t4_rerun` | Llama-3.1-8B-Instruct | `D_llama_answer`'s T4 condition run again in a new session | 20 | 3,240 |
 
 ## Files in a block folder
 
@@ -43,7 +45,7 @@ The record holds 21 blocks with 1,262 runs and 213,516 answer calls, plus the pi
 | `notes_reps*.jsonl` | Block W only: one line per note an agent wrote |
 | `run_part*.json` | Block W only: the replicates, minutes and software versions of each Kaggle run |
 
-`G_qwen32b` ran in four parts and `H` and `M2_qwen14b_docsplit` in two. Their files start with `p1_`, `p2_` and so on, and each part has its own constants file.
+`G_qwen32b` ran in four parts, `O_olmo32b` in three, and `H` and `M2_qwen14b_docsplit` in two. Their files start with `p1_`, `p2_` and so on, and each part has its own constants file.
 
 ## One model call
 

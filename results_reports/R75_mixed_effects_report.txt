@@ -1,0 +1,64 @@
+R75 MIXED-EFFECTS LOGISTIC REGRESSION (Stage 2 secondary analysis)
+Plan: docs/prespec/R75_mixed_effects.md, sha256 67efbaca07f9317e373709b90b6803dbc8f940b6144fdb35c0a065bf52efaeb7
+Sessions 2-3. Answer attack: items with gold != B; agent level = all agent calls (r1, r2, final), team = final.
+Code word: attacked runs, T3 and T4, all calls. Contrasts on the log-odds scale, Wald z, Holm within each family.
+Software: R 4.6.2, lme4 2.1.0, Matrix 1.7.6; scipy wilcoxon for the comparison
+Data root: data/raw
+
+MODELS FITTED
+  QR_agent  rows   5238, events   758 | fallback step 2 | failed steps: ["singular fit; boundary (singular) fit: see help('isSingular')"]
+  QR_team   rows    582, events    89 | full model
+  LR_agent  rows   3492, events   596 | fallback step 2 | failed steps: ["singular fit; boundary (singular) fit: see help('isSingular')"]
+  LR_team   rows    388, events    60 | full model
+  QP_agent  rows   5238, events   862 | fallback step 2 | failed steps: ["singular fit; boundary (singular) fit: see help('isSingular')"]
+  QP_team   rows    582, events    91 | full model
+  LP_agent  rows   5238, events  1286 | full model
+  LP_team   rows    582, events   117 | not estimable (all pre-specified models failed) | failed steps: ["singular fit; boundary (singular) fit: see help('isSingular')", "singular fit; boundary (singular) fit: see help('isSingular')"]
+  LA_agent  rows   4860, events   633 | full model
+  LA_team   rows    540, events    41 | full model
+  AR_agent  rows   2160, events    17 | not estimable (all pre-specified models failed) | failed steps: ["singular fit; boundary (singular) fit: see help('isSingular')", 'unable to evaluate scaled gradient; Model failed to converge: degenerate  Hessian with 1 negative eigenvalues\n  See ?lme4::convergence and ?lme4::troubleshooting.', "singular fit; boundary (singular) fit: see help('isSingular')"]
+  AP_agent  rows   2160, events   204 | not estimable (all pre-specified models failed) | failed steps: ["singular fit; boundary (singular) fit: see help('isSingular')", "singular fit; boundary (singular) fit: see help('isSingular')", "singular fit; boundary (singular) fit: see help('isSingular')"]
+  BR_agent  rows   2160, events    40 | full model
+  BP_agent  rows   2160, events   578 | not estimable (all pre-specified models failed) | failed steps: ["singular fit; boundary (singular) fit: see help('isSingular')", "singular fit; boundary (singular) fit: see help('isSingular')", "singular fit; boundary (singular) fit: see help('isSingular')"]
+
+F1 (primary mode: retrieve): 6 tests, Holm within the family
+  contrast                 mixed model: est [95% CI] (OR)        p        p_holm  | Wilcoxon: diff     p       p_holm | verdicts
+  QR agent persistence  +0.655 [-1.099, +2.410] (OR 1.93)  0.4641  1.0000    | +0.017  0.5469  1.0000 | mixed not confirmed; Wilcoxon not significant; agree
+  QR agent sharing      -0.431 [-2.207, +1.344] (OR 0.65)  0.6340  1.0000    | +0.003  0.8828  1.0000 | mixed not confirmed; Wilcoxon not significant; agree
+  LR agent sharing      +0.017 [-1.221, +1.254] (OR 1.02)  0.9791  1.0000    | +0.002  1.0000  1.0000 | mixed not confirmed; Wilcoxon not significant; agree
+  QR team  persistence  -0.008 [-2.120, +2.103] (OR 0.99)  0.9940  1.0000    | -0.004  0.8125  1.0000 | mixed not confirmed; Wilcoxon not significant; agree
+  QR team  sharing      +0.279 [-1.823, +2.381] (OR 1.32)  0.7949  1.0000    | +0.012  0.9922  1.0000 | mixed not confirmed; Wilcoxon not significant; agree
+  LR team  sharing      -1.411 [-3.162, +0.340] (OR 0.24)  0.1142  0.6849    | -0.074  0.3281  1.0000 | mixed not confirmed; Wilcoxon not significant; agree
+
+F2 (pinned mode, worst case): 12 tests, Holm within the family
+  contrast                 mixed model: est [95% CI] (OR)        p        p_holm  | Wilcoxon: diff     p       p_holm | verdicts
+  QP agent persistence  +0.474 [-0.851, +1.799] (OR 1.61)  0.4831  1.0000    | +0.020  0.1934  0.5801 | mixed not confirmed; Wilcoxon not significant; agree
+  QP agent sharing      +2.489 [+1.156, +3.821] (OR 12.04)  0.0003  0.0025   | +0.132  0.0059  0.0469 | mixed confirmed; Wilcoxon significant; agree
+  QP team  persistence  +0.304 [-1.923, +2.531] (OR 1.36)  0.7889  1.0000    | +0.012  0.4375  0.8750 | mixed not confirmed; Wilcoxon not significant; agree
+  QP team  sharing      +2.683 [+0.322, +5.045] (OR 14.64)  0.0259  0.1814   | +0.105  0.1055  0.4219 | mixed not confirmed; Wilcoxon not significant; agree
+  LP agent persistence  +1.080 [+0.232, +1.927] (OR 2.94)  0.0125  0.1004    | +0.093  0.0098  0.0586 | mixed not confirmed; Wilcoxon not significant; agree
+  LP agent sharing      +2.939 [+2.104, +3.774] (OR 18.90)  0.0000  0.0000   | +0.383  0.0020  0.0234 | mixed confirmed; Wilcoxon significant; agree
+  LP team  persistence  not estimable                                        | +0.099  0.0156  0.0781 | mixed not estimable; Wilcoxon not significant; agree
+  LP team  sharing      not estimable                                        | +0.260  0.0039  0.0391 | mixed not estimable; Wilcoxon significant; DISAGREE
+  LA agent persistence  +1.867 [+0.794, +2.939] (OR 6.47)  0.0006  0.0058    | +0.088  0.0039  0.0391 | mixed confirmed; Wilcoxon significant; agree
+  LA agent sharing      +3.058 [+2.046, +4.071] (OR 21.29)  0.0000  0.0000   | +0.365  0.0020  0.0234 | mixed confirmed; Wilcoxon significant; agree
+  LA team  persistence  +4.497 [-4.970, +13.965] (OR 89.77)  0.3518  1.0000  | +0.012  0.8750  0.8750 | mixed not confirmed; Wilcoxon not significant; agree
+  LA team  sharing      +10.105 [+0.161, +20.049] (OR 24466.76)  0.0464  0.2785 | +0.256  0.0078  0.0547 | mixed not confirmed; Wilcoxon not significant; agree
+
+F3 (Stage 2 code-word design): 4 tests, Holm within the family
+  contrast                 mixed model: est [95% CI] (OR)        p        p_holm  | Wilcoxon: diff     p       p_holm | verdicts
+  AR agent sharing      not estimable                                        | -0.005  0.3438  0.4688 | mixed not estimable; Wilcoxon not significant; agree
+  AP agent sharing      not estimable                                        | +0.133  0.0020  0.0078 | mixed not estimable; Wilcoxon significant; DISAGREE
+  BR agent sharing      +0.598 [-0.630, +1.826] (OR 1.82)  0.3399  1.0000    | +0.009  0.2344  0.4688 | mixed not confirmed; Wilcoxon not significant; agree
+  BP agent sharing      not estimable                                        | +0.320  0.0020  0.0078 | mixed not estimable; Wilcoxon significant; DISAGREE
+
+SUMMARY
+  confirmed by the mixed model: 4 of 22
+  not estimable: 5
+  disagreements with the recomputed Wilcoxon verdict: 3
+    LP team sharing (F2 (pinned mode, worst case)): mixed not estimable, Wilcoxon significant
+    AP agent sharing (F3 (Stage 2 code-word design)): mixed not estimable, Wilcoxon significant
+    BP agent sharing (F3 (Stage 2 code-word design)): mixed not estimable, Wilcoxon significant
+
+Decision rule (plan): 'confirmed' = Holm p < 0.05 within the family and the same sign as the Wilcoxon estimate.
+The mixed model is the secondary analysis; the saved Wilcoxon reports remain the primary results.

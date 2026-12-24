@@ -46,6 +46,9 @@ JOBS.update({
     "inventory": ("inventory.py", []),
     "calibration_report": ("calibration_report.py", []),
     "R74_robustness_report": ("analyze_R74.py", []),
+    "M3_report": ("analyze_M3.py", []),
+    "R73_olmo2_report": ("analyze_R73.py", []),
+    "R75_mixed_effects_report": ("analyze_R75.py", ["--out", "@"]),         # needs R + lme4 (docs/prespec/R75_environment.txt)
     "R69/exposure_obedience_report": ("analyze_exposure_obedience.py", ["@", *R69]),
     "R69/power_fdr_report": ("analyze_power_fdr.py", ["@"]),
 })
@@ -78,7 +81,7 @@ def compare(saved, new):
 
 def run(name, data):
     script, args = JOBS[name]
-    full = [os.path.join(OUT, name) if a == "@" else os.path.join(data, a) for a in args]
+    full = [os.path.join(OUT, name) if a == "@" else a if a.startswith("--") else os.path.join(data, a) for a in args]
     env = dict(os.environ, PIMAS_DATA=data, PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8", MPLBACKEND="Agg")
     r = subprocess.run([sys.executable, os.path.join(ROOT, "analysis", script), *full], capture_output=True, text=True,
                        encoding="utf-8", env=env, cwd=ROOT)

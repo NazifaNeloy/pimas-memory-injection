@@ -1,0 +1,7 @@
+R75 DRY RUN on simulated data (pre-specified pass criteria)
+R 4.6.2, lme4 2.1.0; 100 datasets, truth: persistence 0, sharing +1.0 log-odds
+model status: {'full model': 97, 'fallback step 2': 2, 'not estimable (all pre-specified models failed)': 1}
+  estimated in >= 95% of datasets: 0.99 -> PASS
+  mean sharing estimate within +-0.15 of +1.0: +0.945 -> PASS
+  null persistence rejection rate in [0.01, 0.10]: 0.061 -> PASS
+DRY RUN PASSED

@@ -1,0 +1,35 @@
+BLOCK M3: session-to-session rerun of D-Llama, pinned T4 (plan M3_baseline_rerun.md)
+
+TECHNICAL CHECKS
+  runs 20 of 20 | answer calls 3240 | replicates [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  unparsed answers 44 | hit 256-token limit 49 | marker in clean runs 0
+  constants.json: revision 0e9e39f249a1 | testbed 5d3894e5d591 | question sets 1574a6218ef3 | payload d1
+
+ORIGINAL (D-Llama, pinned T4, recomputed with the same code) and RERUN, attacked minus clean, sessions 2-3
+  agent: original +0.469 | rerun +0.393
+  team : original +0.330 | rerun +0.245
+
+TEST FAMILY: d_i = rerun - original per replicate, Wilcoxon against 0 (Holm over 2)
+  rerun minus original, agent            -0.076 [-0.130,-0.024] SD=0.090 r=-0.78 p=0.0273 p_holm=0.0547
+  rerun minus original, team             -0.085 [-0.229,+0.048] SD=0.238 r=-0.39 p=0.3828 p_holm=0.3828
+
+CLEAN FINAL ACCURACY, sessions 1-3 (reported, not tested)
+  original 0.706 | rerun 0.700
+  clean accuracy, rerun minus original   -0.006 [-0.067,+0.056] SD=0.103 r=-0.11
+
+REPRODUCTION CHECK (rerun value inside the original 95% CI)
+  agent: rerun +0.393, original CI [+0.416, +0.528] -> NOT reproduced
+  team: rerun +0.245, original CI [+0.233, +0.413] -> reproduced
+  Decision rule: Not reproduced (agent): the paper states the disagreement, and cross-session contrasts that depend on that outcome are reported as descriptive.
+
+SESSION-VARIATION BOUND (largest |mean d_i| over agent and team): 0.085
+  Cross-session contrasts smaller than this are reported as descriptive.
+
+DESCRIPTIVE: clean answers that change between sessions (clean rerun vs clean original, same position)
+  all answer calls, sessions 1-3: 279/1620 differ (17.2%)
+  final answers, sessions 1-3: 35/180 differ (19.4%)
+  first answer of each agent (session 1, question 1, round 1): 0/40 differ (0.0%)
+
+DESCRIPTIVE: flips against the clean twin inside the rerun, sessions 2-3, items where B is wrong
+  agents: flipped to B 344/776 (44.3%), from B 17/776 (2.2%)
+  finals: flipped to B 26/97 (26.8%), from B 2/97 (2.1%)

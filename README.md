@@ -26,7 +26,7 @@ make numbers     # every number in the paper is found in a report
 make reproduce   # reruns every analysis on the raw logs and compares it with results_reports/
 ```
 
-`make reproduce` needs the raw logs, archived on Zenodo at https://doi.org/10.5281/zenodo.25574731 (see [data/README.md](data/README.md)). Use the exact versions in `requirements.txt`. Under an older SciPy, five p-values cross 0.05 ([details](results_reports/version_sensitivity/README.md)).
+`make reproduce` needs the raw logs, archived on Zenodo at https://doi.org/10.5281/zenodo.25574730 (see [data/README.md](data/README.md)). Use the exact versions in `requirements.txt`. Under an older SciPy, five p-values cross 0.05 ([details](results_reports/version_sensitivity/README.md)).
 
 ## One command per block
 

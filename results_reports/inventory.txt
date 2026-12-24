@@ -16,10 +16,15 @@ G_qwen7b_4bit                    60     9720
 H                                60    19440
 L_groq                           12     1296
 M2_qwen14b_docsplit              60     9720
+M3_llama_t4_rerun                20     3240
 MA_llama_docsplit_adaptive       20     3240
 M_llama_docsplit                 20     3240
+O_olmo13b                        40     6480
+O_olmo1b                         40     6480
+O_olmo32b                        40     6480
+O_olmo7b                         40     6480
 P_llama_wording                  30     4860
 R_llama_retrieval                60     9720
 W_llama_notes                    60     9720
 
-TOTAL excluding pilot: 21 blocks, 1262 runs, 213516 model calls
+TOTAL excluding pilot: 26 blocks, 1442 runs, 242676 model calls

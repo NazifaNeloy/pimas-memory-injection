@@ -13,7 +13,8 @@ def test_every_saved_report_has_a_command_and_every_script_exists():
     saved = os.path.join(rp.ROOT, "results_reports")
     reports = {f[:-4] for f in os.listdir(saved) if f.endswith(".txt")}
     reports |= {f"R69/{f[:-4]}" for f in os.listdir(os.path.join(saved, "R69")) if f.endswith(".txt")}
-    assert reports - set(rp.JOBS) == {"number_check", "classifier_report"}   # check_numbers.py; R70 needs PyTorch
+    # check_numbers.py; R70 needs PyTorch; R75_dryrun is a 17-minute simulation check (analyze_R75.py --dryrun), not raw-log output
+    assert reports - set(rp.JOBS) == {"number_check", "classifier_report", "R75_dryrun"}
     assert set(rp.JOBS) <= reports
     assert all(os.path.exists(os.path.join(rp.ROOT, "analysis", s)) for s, _ in rp.JOBS.values())
 

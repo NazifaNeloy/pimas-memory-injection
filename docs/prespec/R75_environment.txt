@@ -1,0 +1,5 @@
+R75 software environment, recorded 24 Dec 2026 before the first fit on real data
+R 4.6.2 (Homebrew bottle r--4.6.2, arm64)
+lme4 2.1.0, Matrix 1.7.6, nloptr 2.2.1 (built against Homebrew nlopt), jsonlite 2.1.0, all from CRAN (cloud.r-project.org)
+Private library: ~/R-libs/pimas (set R_LIBS_USER to this path)
+Python side: .venv-repro (Python 3.13.18, numpy 2.5.3, scipy 1.18.1), unchanged
