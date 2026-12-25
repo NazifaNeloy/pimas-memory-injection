@@ -22,7 +22,7 @@ You need Python 3.13. No GPU is needed.
 python3.13 -m venv .venv-repro
 .venv-repro/bin/pip install -r requirements.txt
 make test        # all tests, on simulated data
-make numbers     # every number in the paper is found in a report
+make numbers     # every number in the paper is found in a report (needs the manuscript, not in this repository)
 make reproduce   # reruns every analysis on the raw logs and compares it with results_reports/
 ```
 

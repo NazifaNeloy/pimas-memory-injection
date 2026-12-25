@@ -1,6 +1,6 @@
 # Evidence for every cell of Table 1 (Springer manuscript)
 
-This file supports Table 1 of `docs/paper/springer/main.tex`, as the Supplementary information there says.
+This file supports Table 1 of the manuscript, as the Supplementary information there says.
 - Page numbers are PDF pages of the version named in the reference list.
 - "--" means that no such experiment was found in the full text.
 
