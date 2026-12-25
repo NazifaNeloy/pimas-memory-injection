@@ -1,6 +1,6 @@
 # Persistent memory and prompt-injection spread in multi-agent LLM systems
 
-Code, analysis plans and reports for a controlled study by Nazifa Neloy and Sadia Islam Nova.
+Code, analysis plans and reports for a controlled study by Nazifa Jahan Neloy, Sadia Islam Nova, Kahakashan Ashraf and Mahfuzulhoq Chowdhury.
 
 **The question.** A team of four LLM agents reads one document that contains a hidden instruction. The attacker acts once and then stops. Does the instruction keep changing the team's answers in later sessions, and does that depend on how the agents' memory is designed?
 
@@ -68,4 +68,4 @@ The experiments ran on Kaggle (two T4 GPUs). Run the cells in `kaggle_cells/` in
 
 ## Cite and reuse
 
-See [CITATION.cff](CITATION.cff). The code is under the [MIT licence](LICENSE).
+Authors: Nazifa Jahan Neloy, Sadia Islam Nova, Kahakashan Ashraf and Mahfuzulhoq Chowdhury. To cite this work, see [CITATION.cff](CITATION.cff). The code is under the [MIT licence](LICENSE).

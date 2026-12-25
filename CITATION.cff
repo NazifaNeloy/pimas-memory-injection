@@ -4,9 +4,16 @@ title: "Persistent Memory and Prompt-Injection Spread in Multi-Agent LLM Systems
 type: software
 authors:
   - family-names: "Neloy"
-    given-names: "Nazifa"
+    given-names: "Nazifa Jahan"
+    affiliation: "East Delta University"
   - family-names: "Nova"
     given-names: "Sadia Islam"
+    affiliation: "Chittagong University of Engineering & Technology (CUET), Bangladesh"
+  - family-names: "Ashraf"
+    given-names: "Kahakashan"
+    affiliation: "Chittagong University of Engineering & Technology (CUET), Bangladesh"
+  - family-names: "Chowdhury"
+    given-names: "Mahfuzulhoq"
     affiliation: "Chittagong University of Engineering & Technology (CUET), Bangladesh"
 license: MIT
 repository-code: "https://github.com/NazifaNeloy/pimas-memory-injection"
